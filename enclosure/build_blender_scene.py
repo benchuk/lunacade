@@ -158,6 +158,36 @@ def make_cylinder(name, radius, height, cx=0.0, cy=0.0, z0=0.0, segs=32, axis='Z
         bpy.context.scene.collection.objects.link(obj)
     return obj
 
+def make_tapered_cylinder(name, r1, r2, height, cx=0.0, cy=0.0, z0=0.0, segs=32, axis='X', col=None):
+    mesh = bpy.data.meshes.new(name)
+    obj = bpy.data.objects.new(name, mesh)
+    bm = bmesh.new()
+    bmesh.ops.create_cone(
+        bm,
+        cap_ends=True,
+        cap_tris=False,
+        segments=segs,
+        radius1=r1 * MM,
+        radius2=r2 * MM,
+        depth=height * MM,
+    )
+    if axis == 'X':
+        bmesh.ops.rotate(bm, verts=bm.verts, cent=(0, 0, 0), matrix=Matrix.Rotation(math.pi / 2.0, 3, 'Y'))
+        bmesh.ops.translate(bm, verts=bm.verts, vec=(cx * MM, cy * MM, z0 * MM))
+    elif axis == 'Y':
+        bmesh.ops.rotate(bm, verts=bm.verts, cent=(0, 0, 0), matrix=Matrix.Rotation(math.pi / 2.0, 3, 'X'))
+        bmesh.ops.translate(bm, verts=bm.verts, vec=(cx * MM, cy * MM, z0 * MM))
+    else:
+        bmesh.ops.translate(bm, verts=bm.verts, vec=(cx * MM, cy * MM, (z0 + height * 0.5) * MM))
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    bm.to_mesh(mesh)
+    bm.free()
+    if col is not None:
+        link_obj(obj, col)
+    else:
+        bpy.context.scene.collection.objects.link(obj)
+    return obj
+
 def bool_op(target, cutter, operation='DIFFERENCE', delete_cutter=True):
     mod = target.modifiers.new(name=f"Bool_{cutter.name}", type='BOOLEAN')
     mod.operation = operation
@@ -397,12 +427,17 @@ def build_bottom_shell(col, mats):
         sg = make_rounded_prism(f"cut_spk_{i}", 1.4, 7.5, 5.0, corner_r=0.6, z0=14.0, cx=34.0 + i * 3.0, cy=-34.0, segs=4, col=col)
         bool_op(shell, sg, 'DIFFERENCE')
 
-    # Add bottom hinge knuckles (left X in [-30, -18.5], right X in [+18.5, +30], centered at Y=45.5, Z=17.5, R=5.5mm)
-    knuckles = []
-    for side, kx in [("L", -24.25), ("R", 24.25)]:
-        k = make_cylinder(f"knuckle_{side}", 5.4, 11.5, cx=kx, cy=45.5, z0=17.5, segs=28, axis='X', col=col)
-        bore = make_cylinder(f"knuckle_bore_{side}", 3.1, 13.0, cx=kx, cy=45.5, z0=17.5, segs=24, axis='X', col=col)
+    # Add 3D-printed snap-in hinge knuckles (left X in [-30.0, -18.25], right X in [+18.25, +30.0], Y=45.5, Z=17.5, R=5.4mm)
+    # Keyed anti-rotation through-bore (R=3.20mm with dual flats at Z=17.5+-2.60mm -> 0.20mm radial clearance over pin)
+    # plus outer flush counterbore recess (R=4.40mm, 1.5mm deep) so the snap-in pin cap sits 100% flush.
+    for side, sign, kx in [("L", -1.0, -24.125), ("R", 1.0, 24.125)]:
+        k = make_cylinder(f"knuckle_{side}", 5.4, 11.75, cx=kx, cy=45.5, z0=17.5, segs=32, axis='X', col=col)
+        bore = make_cylinder(f"knuckle_bore_{side}", 3.20, 14.0, cx=kx, cy=45.5, z0=17.5, segs=28, axis='X', col=col)
+        flat_key = make_box(f"knuckle_key_{side}", 15.0, 8.0, 5.20, cx=kx, cy=45.5, z0=17.5 - 2.60, col=col)
+        bool_op(bore, flat_key, 'INTERSECT')
         bool_op(k, bore, 'DIFFERENCE')
+        cbore = make_cylinder(f"knuckle_cbore_{side}", 4.40, 2.0, cx=sign * 29.5, cy=45.5, z0=17.5, segs=28, axis='X', col=col)
+        bool_op(k, cbore, 'DIFFERENCE')
         bool_op(shell, k, 'UNION')
 
     # Add 6 internal M2 PCB standoffs (Z = 10.4..15.0 mm hanging from top deck down to PCB top!)
@@ -444,10 +479,22 @@ def build_top_lid_outer(col, mats):
     cav = make_rounded_prism("cut_lid_cav", 145.2, 89.2, 6.0, corner_r=7.0, z0=18.5, segs=8, col=col)
     bool_op(lid, cav, 'DIFFERENCE')
 
-    # Central hollow hinge barrel knuckle (X in [-17.8, +17.8], centered at Y=45.5, Z=17.5, R=5.4mm)
-    knuck = make_cylinder("top_knuck", 5.4, 35.6, cx=0.0, cy=45.5, z0=17.5, segs=28, axis='X', col=col)
-    bore = make_cylinder("top_knuck_bore", 3.6, 37.0, cx=0.0, cy=45.5, z0=17.5, segs=24, axis='X', col=col)
-    bool_op(knuck, bore, 'DIFFERENCE')
+    # Central hollow hinge barrel knuckle (X in [-18.0, +18.0], Y=45.5, Z=17.5, Ø10.8mm outer)
+    # - Central FFC rolling C-loop chamber: X in [-12.6, +12.6], Ø7.2mm inner (R=3.60mm)
+    # - Left/right detent bearing bores: X in [+-12.6, +-18.0], Ø6.4mm (R=3.20mm, 0.20mm clearance)
+    # - Integrated radial click-detent grooves at 0° (closed) and 130° (open)
+    knuck = make_cylinder("top_knuck", 5.4, 36.0, cx=0.0, cy=45.5, z0=17.5, segs=32, axis='X', col=col)
+    bore_ends = make_cylinder("top_knuck_bore_ends", 3.20, 37.6, cx=0.0, cy=45.5, z0=17.5, segs=28, axis='X', col=col)
+    bool_op(knuck, bore_ends, 'DIFFERENCE')
+    bore_ffc = make_cylinder("top_knuck_bore_ffc", 3.60, 25.2, cx=0.0, cy=45.5, z0=17.5, segs=28, axis='X', col=col)
+    bool_op(knuck, bore_ffc, 'DIFFERENCE')
+    for side, sx in [("L", -15.4), ("R", 15.4)]:
+        for deg in (0.0, 180.0, 130.0, 310.0):
+            rad = math.radians(deg)
+            gy = 45.5 - 3.20 * math.sin(rad)
+            gz = 17.5 + 3.20 * math.cos(rad)
+            grv = make_cylinder(f"detent_grv_{side}_{int(deg)}", 0.60, 6.2, cx=sx, cy=gy, z0=gz, segs=16, axis='X', col=col)
+            bool_op(knuck, grv, 'DIFFERENCE')
     bool_op(lid, knuck, 'UNION')
 
     # 4x M2 standoffs for Top Adapter PCB (74 x 38 mm, holes at +-33, Y=+16 +- 15)
@@ -572,6 +619,61 @@ def build_controls(col, mats):
 # =============================================================================
 # BUILD INTERNAL HARDWARE (PCBs, ESP32-S3, LiPo, SPEAKER, SCREENS, FFC HINGE)
 # =============================================================================
+def build_hinge_pins(col, mats):
+    """
+    Pair of 3D-printed snap-in compliant click-detent split axle pins (exported as lunacade-hinge-pins.stl).
+    - Flush outer cap (Ø8.4mm x 1.4mm) seats cleanly inside the bottom knuckle counterbore
+    - Dual-flat anti-rotation shank (Ø6.0mm, 4.8mm across flats) keys into bottom knuckle (0.20mm clearance)
+    - Compliant PETG split-fork head with radial click-detent cam lobes (0° closed / 130° open)
+    - Chamfered barbed snap-fit retention clip locks behind the internal Ø7.2mm FFC chamber step
+    """
+    pins = []
+    for side, sign in [("L", -1.0), ("R", 1.0)]:
+        # Main Ø6.0mm axle shaft (X = +-29.0 .. +-12.4, length 16.6mm)
+        pin = make_cylinder(f"hinge_pin_{side}", 3.00, 16.6, cx=sign * 20.7, cy=45.5, z0=17.5, segs=28, axis='X', col=col)
+
+        # Dual anti-rotation flats on the bottom-knuckle shank (X = +-28.9 .. +-18.25)
+        for z_sign in (-1.0, 1.0):
+            flat_cut = make_box(
+                f"pin_flat_{side}_{int(z_sign)}",
+                10.8, 7.0, 2.0,
+                cx=sign * 23.6, cy=45.5,
+                z0=(17.5 + 2.40) if z_sign > 0 else (17.5 - 2.40 - 2.0),
+                col=col,
+            )
+            bool_op(pin, flat_cut, 'DIFFERENCE')
+
+        # Flush outer cap (X = +-30.0 .. +-28.6, length 1.4mm, subtle 0.25mm outer chamfer)
+        r_neg, r_pos = (3.95, 4.20) if sign < 0 else (4.20, 3.95)
+        cap = make_tapered_cylinder(f"pin_cap_{side}", r_neg, r_pos, 1.4, cx=sign * 29.3, cy=45.5, z0=17.5, segs=28, axis='X', col=col)
+        bool_op(pin, cap, 'UNION')
+
+        # Radial click-detent cam lobes on upper & lower compliant prongs (X = +-17.3 .. +-13.1)
+        for z_sign in (-1.0, 1.0):
+            lobe = make_cylinder(
+                f"pin_lobe_{side}_{int(z_sign)}",
+                0.52, 4.2,
+                cx=sign * 15.2, cy=45.5, z0=17.5 + z_sign * 2.96,
+                segs=16, axis='X', col=col,
+            )
+            bool_op(pin, lobe, 'UNION')
+
+        # Barbed snap-fit retention clip at inner tip (X = +-12.6 .. +-11.4, tapering from R=3.50mm barb to R=2.65mm nose)
+        rn_neg, rn_pos = (3.50, 2.65) if sign < 0 else (2.65, 3.50)
+        barb = make_tapered_cylinder(f"pin_barb_{side}", rn_neg, rn_pos, 1.2, cx=sign * 12.0, cy=45.5, z0=17.5, segs=28, axis='X', col=col)
+        bool_op(pin, barb, 'UNION')
+
+        # Compliant PETG split-fork spring slot (1.20mm gap + stress-relief hole at X = +-20.5)
+        slot = make_box(f"pin_slot_{side}", 9.6, 10.0, 1.20, cx=sign * 15.7, cy=45.5, z0=17.5 - 0.60, col=col)
+        bool_op(pin, slot, 'DIFFERENCE')
+        relief = make_cylinder(f"pin_relief_{side}", 0.75, 10.0, cx=sign * 20.5, cy=45.5, z0=17.5, segs=18, axis='Y', col=col)
+        bool_op(pin, relief, 'DIFFERENCE')
+
+        assign_mat(pin, mats["ShoulderSlate"])
+        set_smooth(pin)
+        pins.append(pin)
+    return pins
+
 def build_main_pcb_assembly(col, mats):
     """Main PCB (144 x 88 x 1.6 mm at Z=8.8..10.4 mm) with ESP32-S3, ICs, USB-C, microSD, switches, and joystick modules."""
     objs = []
@@ -685,13 +787,8 @@ def build_bottom_display(col, mats):
     return objs
 
 def build_hinge_internals(col, mats):
-    """Two metallic friction torque hinge barrels + 24-pin 0.5mm FFC Kapton rolling loop."""
+    """24-pin 0.5mm FFC Kapton rolling C-loop routed through the hollow Ø7.2mm printed hinge barrel."""
     objs = []
-    for side, hx in [("L", -24.25), ("R", 24.25)]:
-        h = make_cylinder(f"torque_hinge_{side}", 2.9, 14.0, cx=hx, cy=45.5, z0=17.5, segs=24, axis='X', col=col)
-        assign_mat(h, mats["MetalShield"])
-        set_smooth(h)
-        objs.append(h)
 
     # 24-pin FFC ribbon rolling loop (12.5 mm wide, curving around hinge axis Y=45.5, Z=17.5)
     mesh = bpy.data.meshes.new("ffc_24pin_ribbon")
@@ -811,9 +908,40 @@ def export_stl(objs, filename):
                 mins[0] = min(mins[0], vx); maxs[0] = max(maxs[0], vx)
                 mins[1] = min(mins[1], vy); maxs[1] = max(maxs[1], vy)
                 mins[2] = min(mins[2], vz); maxs[2] = max(maxs[2], vz)
+    # Verify watertightness (0 non-manifold & 0 wire edges) on source Blender meshes
+    non_manifold_total = 0
+    for o in objs:
+        bm_chk = bmesh.new()
+        bm_chk.from_mesh(o.data)
+        non_manifold_total += sum(1 for e in bm_chk.edges if (not e.is_manifold) or e.is_wire)
+        bm_chk.free()
     dims = (maxs[0] - mins[0], maxs[1] - mins[1], maxs[2] - mins[2])
-    print(f"STL {filename}: {tri_count} tris, size = {dims[0]:.2f} x {dims[1]:.2f} x {dims[2]:.2f} mm")
-    return path, tri_count, dims
+    wt_status = "WATERTIGHT" if non_manifold_total == 0 else f"NON-MANIFOLD({non_manifold_total})"
+    print(f"STL {filename}: {tri_count} tris, size = {dims[0]:.2f} x {dims[1]:.2f} x {dims[2]:.2f} mm [{wt_status}]")
+    return path, tri_count, dims, non_manifold_total
+
+
+def strip_png_metadata(path):
+    """Remove all tEXt / zTXt / iTXt metadata chunks from a PNG so zero local paths leak."""
+    with open(path, "rb") as f:
+        data = f.read()
+    sig = data[:8]
+    assert sig == b"\x89PNG\r\n\x1a\n", f"Not a PNG: {path}"
+    out = bytearray(sig)
+    pos = 8
+    removed = 0
+    while pos < len(data):
+        length = struct.unpack(">I", data[pos:pos + 4])[0]
+        ctype = data[pos + 4:pos + 8]
+        chunk_end = pos + 12 + length
+        if ctype in (b"tEXt", b"zTXt", b"iTXt"):
+            removed += 1
+        else:
+            out.extend(data[pos:chunk_end])
+        pos = chunk_end
+    with open(path, "wb") as f:
+        f.write(out)
+    print(f"Stripped {removed} text metadata chunk(s) from {os.path.basename(path)}")
 
 # =============================================================================
 # STUDIO LIGHTING, BACKDROP & CAMERA RIG
@@ -913,6 +1041,7 @@ def main():
     top_lid = build_top_lid_outer(col_encl, mats)
     top_bezel = build_top_bezel(col_encl, mats)
     btn_objs, cap_objs, all_ctrl_objs = build_controls(col_encl, mats)
+    hinge_pin_objs = build_hinge_pins(col_encl, mats)
 
     # Build internal hardware
     pcb_objs = build_main_pcb_assembly(col_hw, mats)
@@ -922,7 +1051,7 @@ def main():
     top_disp_objs, top_pcb_objs, lid_decal_objs = build_top_internals(col_hw, mats)
 
     # -------------------------------------------------------------------------
-    # EXPORT 6 CLEAN 3D-PRINTABLE STLs (in exact mm!)
+    # EXPORT 7 CLEAN WATERTIGHT 3D-PRINTABLE STLs (in exact mm!)
     # -------------------------------------------------------------------------
     print("=== EXPORTING STLs ===")
     export_stl([bottom_shell], "lunacade-bottom-shell.stl")
@@ -931,6 +1060,7 @@ def main():
     export_stl([top_bezel], "lunacade-top-bezel.stl")
     export_stl(btn_objs, "lunacade-buttons-set.stl")
     export_stl(cap_objs, "lunacade-thumbstick-caps.stl")
+    export_stl(hinge_pin_objs, "lunacade-hinge-pins.stl")
 
     # -------------------------------------------------------------------------
     # PARENT TOP LID ASSEMBLY TO HINGE PIVOT EMPTY AT (0, 45.5mm, 17.5mm)
@@ -1022,6 +1152,9 @@ def main():
     shift_z([bottom_shell], -8.0)
     shift_z(pcb_objs, +10.0)
     shift_z(hinge_objs, +24.0)
+    shift_z(hinge_pin_objs, +24.0)
+    hinge_pin_objs[0].location.x -= 16.0 * MM
+    hinge_pin_objs[1].location.x += 16.0 * MM
     shift_z(bot_disp_objs, +32.0)
     shift_z(all_ctrl_objs, +44.0)
     shift_z([top_bezel], +66.0)
@@ -1034,6 +1167,14 @@ def main():
     bpy.context.scene.render.filepath = os.path.join(RENDER_DIR, "03_exploded_assembly.png")
     bpy.ops.render.render(write_still=True)
     print("Rendered 03_exploded_assembly.png")
+
+    for fn in [
+        "01_hero_open_3quarter.png",
+        "02_closed_clamshell.png",
+        "03_exploded_assembly.png",
+        "04_cutaway_internals.png",
+    ]:
+        strip_png_metadata(os.path.join(RENDER_DIR, fn))
 
     print("ALL DONE!")
 

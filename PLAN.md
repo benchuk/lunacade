@@ -182,7 +182,7 @@ Lua VM: **Lua 5.4** (MIT), compiled with 32-bit ints / float numbers (LUA_32BITS
 | Storage | microSD push-push socket | LCSC | 0.25 |
 | USB | USB-C 16-pin + CC resistors + ESD | LCSC | 0.40 |
 | Interconnect | **24-pin 0.5 mm FFC** (opposite or same side contacts as needed), 2× FFC connectors | AliExpress + LCSC | 0.80 |
-| Hinge | 2× small friction/torque hinges (laptop-style mini hinges) or printed pin hinge | AliExpress | 1.00–2.00 |
+| Hinge | 100% 3D-printed snap-in click-detent hinge (compliant PETG split pins, 0°/130° detents) | Printed w/ case | 0.00 |
 | Misc | Passives, LEDs, etc. | LCSC | 1.00 |
 | PCBs | **Main board (bottom) + top adapter board (top)**, 2-layer | JLCPCB | 2.00–3.00 (5 sets) |
 | Assembly | JLC PCBA for 2 boards, amortised | JLCPCB | 3.00–7.00 |
@@ -255,9 +255,8 @@ Compared with v0.1 (single screen, slab): **+$8–12**, from the second screen +
 - Keep the hinge axis coincident with the FFC loop centerline. Add strain relief clamps on both boards.
 
 ### 7.3 Hinge mechanics
-- **Default:** 2× small **friction/torque hinges** (mini laptop-style, AliExpress ~$1–2/pair) inside printed hinge knuckles, so the lid stays at any angle. A printed detent at ~135–150°.
-- Alternative: printed pin hinge with M3 steel pins + friction washers (cheapest, less premium feel).
-- The hinge barrel is hollow in the middle section for the FFC; the knuckles at the ends hold the torque hinges.
+- **Selected (Rev 0.1):** **100% 3D-printed snap-in compliant click-detent hinge** built directly into the clamshell knuckles—zero external hinge hardware. Two flush PETG split-fork axle pins (`lunacade-hinge-pins.stl`) key into the bottom knuckles and snap into the top lid detent bores with crisp click-stops at **0° (closed)** and **130° (open)**.
+- The central hinge barrel is hollow (**Ø 10.8 mm outer / Ø 7.2 mm inner**) to route the 24-pin 0.5 mm FFC in a gentle rolling C-loop with 5.25 mm clearance to each snap-in pin tip.
 - Clamshell close: small printed latches or magnets hold it closed.
 
 ### 7.4 Lid sensor
@@ -458,7 +457,7 @@ lunacade/
 | S3 GPIO shortage with 2 displays + touch | Med | Expanders (TCA9555), I2C touch controller, shared RST, SD on SPI |
 | S3 struggles with two screens → need P4+C6 | Med | Phase 1 spike as a gate; board split keeps most of the design reusable |
 | **FFC fatigue in the hinge** | **High** | Rolling-loop routing, ≥3–4 mm radius, cycle test early, custom dynamic flex fallback |
-| Hinge feel / durability of printed parts | Med | Metal torque hinges, steel pins, PETG |
+| Hinge feel / durability of printed parts | Med | PETG printed flat along prongs (100% infill), replaceable snap-in detent pins, 0.20 mm clearance |
 | AliExpress display variants (pinouts/drivers/touch) | Med | Choose common FPC pinouts, verify listings, solder jumpers, buy spares |
 | Analog sticks drift / footprint varies | Med | FPC breakouts; calibration in Settings |
 | USB composite + WiFi + PSRAM interplay | Low/Med | Spike early |

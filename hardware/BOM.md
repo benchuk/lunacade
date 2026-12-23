@@ -41,11 +41,10 @@ All LCSC part numbers below are verified against LCSC / JLCPCB Basic & Extended 
 | PSP-2000 3D Analog Thumbsticks (Pair) | 2 | $2.80 | $2.00 | https://www.aliexpress.com/item/1005009566435970.html |
 | 8 Ω 1 W / 2 W Mini Speaker w/ 2-Pin JST | 1 | $1.50 | $1.00 | https://www.aliexpress.com/item/1005008790522171.html |
 | 24-Pin 0.5 mm FFC Ribbon Cable (100–150 mm, Type-A) | 1 | $0.45 | $0.25 | https://www.aliexpress.com/item/1005007639281386.html |
-| Mini Metal Clamshell Hinges (Pair) | 2 | $1.40 | $0.90 | https://www.aliexpress.com/item/1005007869279850.html |
 | M2 Brass Heat-Set Inserts (8× per unit) | 1 | $0.50 | $0.30 | https://www.aliexpress.com/item/1005010346659209.html |
 | M2 Hex Socket Screws (8× per unit) | 1 | $0.40 | $0.25 | https://www.aliexpress.com/item/1005006419395125.html |
 | N52 Neodymium Magnet (Lid Hall Sensor) | 1 | $0.20 | $0.10 | https://www.aliexpress.com/item/1005010128459580.html |
-| **Subtotal** | | **$27.05** | **$21.20** | |
+| **Subtotal** | | **$25.65** | **$20.30** | |
 
 ---
 
@@ -54,7 +53,9 @@ All LCSC part numbers below are verified against LCSC / JLCPCB Basic & Extended 
 | Cost Bucket | 5-Unit Prototype Run | 50-Unit Small Batch |
 |---|---:|---:|
 | Electronics (LCSC / JLCPCB Parts) | $14.43 | $10.35 |
-| Off-Board Parts (AliExpress) | $27.05 | $21.20 |
+| Off-Board Parts (AliExpress) | $25.65 | $20.30 |
 | JLCPCB PCBs (4L Main + 2L Top) + PCBA Setup Amortized | $6.50 | $3.20 |
-| 3D-Printed Enclosure (~140 g PETG/PLA at home) | $2.00 | $1.80 |
-| **Total per LUNACADE Unit** | **~$49.98** | **~$36.55** |
+| 3D-Printed Enclosure + Snap-In Click-Detent Hinge (~140 g PETG/PLA at home) | $2.00 | $1.80 |
+| **Total per LUNACADE Unit** | **~$48.58** | **~$35.65** |
+
+> **Hinge Note:** The clamshell hinge is **100% 3D-printed** as part of the enclosure (integrated 0°/130° radial click-detent bores + snap-in compliant PETG split axle pins in `enclosure/stl/lunacade-hinge-pins.stl`). **Zero external hinge hardware** is required.
