@@ -1,0 +1,45 @@
+* LUNACADE Rev 0.1 - Circuit 02: TPS63020 3.3V Buck-Boost WiFi TX Transient
+* Compares Nominal Cout (54uF) vs 3.3V DC-Bias Derated 0603 X5R Cout (27uF effective).
+* Load step: 200mA baseline -> 900mA ESP32-S3 WiFi TX burst (2ms, 10us rise/fall).
+
+.subckt TPS63020_STAGE vout iload_mon il_mon C22=22u C10=10u
+V_REF vref 0 DC 3.30
+G_EA 0 vcomp vref vout 0.012
+R_DC vcomp 0 2Meg
+R_CZ vcomp vz 1.8k
+C_CZ vz 0 6.8n IC=0.22
+C_CP vcomp 0 330p IC=0.22
+B_ICMD icmd 0 V = min(3.0, max(0.0, v(vcomp)))
+B_VSW vsw 0 V = min(5.5, max(0.0, v(vout) + 2.5*(v(icmd) - i(V_LSENSE))))
+L1 vsw l_mid 1.5u IC=0.2
+R_L1 l_mid l_sense 0.085
+V_LSENSE l_sense vout DC 0
+L_ESL1 vout c1_a 0.5n
+R_ESR1 c1_a c1_b 0.010
+C_OUT1 c1_b 0 {C22} IC=3.30
+L_ESL2 vout c2_a 0.5n
+R_ESR2 c2_a c2_b 0.010
+C_OUT2 c2_b 0 {C22} IC=3.30
+L_ESL3 vout c3_a 0.5n
+R_ESR3 c3_a c3_b 0.015
+C_OUT3 c3_b 0 {C10} IC=3.30
+C_HF vout 0 100n IC=3.30
+V_ILOAD_SENSE vout load_node DC 0
+I_LOAD load_node 0 PULSE(0.2 0.9 1m 10u 10u 2m 10m)
+H_IL il_mon 0 V_LSENSE 1
+H_ILOAD iload_mon 0 V_ILOAD_SENSE 1
+.ends
+
+X_NOM vout_nom iload_nom il_nom TPS63020_STAGE C22=22u C10=10u
+X_DER vout_der iload_der il_der TPS63020_STAGE C22=11u C10=5u
+
+.tran 0.5u 4.5m 0 0.5u uic
+
+.control
+run
+set wr_singlescale
+set wr_vecnames
+wrdata data/02_3v3_transient.dat v(vout_nom) v(vout_der) v(iload_nom) v(il_nom)
+quit
+.endc
+.end

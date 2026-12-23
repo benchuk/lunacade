@@ -1,0 +1,9 @@
+#VRML V2.0 utf8
+# LUNACADE 3D Model: Slide_Switch_MSK12C02
+Transform { translation 0.00000 -0.00000 0.08858 children [ Shape { appearance Appearance { material Material { diffuseColor 0.090 0.090 0.100 specularColor 0.180 0.180 0.200 shininess 0.250 ambientIntensity 0.220 } } geometry Box { size 2.63780 1.02362 0.17717 } } ] }
+Transform { translation 0.00000 -0.00000 0.38386 children [ Shape { appearance Appearance { material Material { diffuseColor 0.600 0.620 0.660 specularColor 0.840 0.860 0.900 shininess 0.620 ambientIntensity 0.280 } } geometry Box { size 2.67717 1.06299 0.41339 } } ] }
+Transform { translation -0.27559 -0.74803 0.34449 children [ Shape { appearance Appearance { material Material { diffuseColor 0.090 0.090 0.100 specularColor 0.180 0.180 0.200 shininess 0.250 ambientIntensity 0.220 } } geometry Box { size 0.53150 0.62992 0.45276 } } ] }
+Transform { translation -0.27559 -1.07087 0.34449 children [ Shape { appearance Appearance { material Material { diffuseColor 0.150 0.150 0.170 specularColor 0.250 0.250 0.280 shininess 0.300 ambientIntensity 0.250 } } geometry Box { size 0.35433 0.03937 0.37402 } } ] }
+Transform { translation -0.78740 -0.00000 0.03937 children [ Shape { appearance Appearance { material Material { diffuseColor 0.680 0.700 0.740 specularColor 0.920 0.940 0.970 shininess 0.780 ambientIntensity 0.300 } } geometry Box { size 0.21654 0.43307 0.07874 } } ] }
+Transform { translation 0.00000 -0.00000 0.03937 children [ Shape { appearance Appearance { material Material { diffuseColor 0.680 0.700 0.740 specularColor 0.920 0.940 0.970 shininess 0.780 ambientIntensity 0.300 } } geometry Box { size 0.21654 0.43307 0.07874 } } ] }
+Transform { translation 0.78740 -0.00000 0.03937 children [ Shape { appearance Appearance { material Material { diffuseColor 0.680 0.700 0.740 specularColor 0.920 0.940 0.970 shininess 0.780 ambientIntensity 0.300 } } geometry Box { size 0.21654 0.43307 0.07874 } } ] }

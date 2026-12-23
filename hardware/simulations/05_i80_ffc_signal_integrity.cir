@@ -1,0 +1,66 @@
+* LUNACADE Rev 0.1 - Circuit 05: 20 MHz i80 Parallel Bus Over 120 mm Hinge FFC
+* 20 MHz TOP_WR clock (50ns period, 2ns rise/fall, 3.3V, 25 Ohm GPIO driver impedance).
+* 120 mm 0.5 mm-pitch FFC modeled as 8-section lumped RLC transmission line:
+*   Total L = 80 nH (10 nH/sec), Total C = 14 pF (1.75 pF/sec), Total R = 0.6 Ohm (0.075 Ohm/sec)
+*   Z0 = sqrt(L/C) = 75.6 Ohm, t_pd = 1.06 ns.
+* Load: ST7796S input capacitance C_load = 5 pF.
+* Comparison: R_series = 0 Ohm (undamped), 22 Ohm, 33 Ohm, and 47 Ohm (source-matched).
+
+.subckt FFC_120MM in out
+R1 in n1 0.075
+L1 n1 n2 10n
+C1 n2 0 1.75p
+R2 n2 n3 0.075
+L2 n3 n4 10n
+C2 n4 0 1.75p
+R3 n4 n5 0.075
+L3 n5 n6 10n
+C3 n6 0 1.75p
+R4 n6 n7 0.075
+L4 n7 n8 10n
+C4 n8 0 1.75p
+R5 n8 n9 0.075
+L5 n9 n10 10n
+C5 n10 0 1.75p
+R6 n10 n11 0.075
+L6 n11 n12 10n
+C6 n12 0 1.75p
+R7 n12 n13 0.075
+L7 n13 n14 10n
+C7 n14 0 1.75p
+R8 n14 n15 0.075
+L8 n15 out 10n
+C8 out 0 1.75p
+.ends
+
+V_CLK clk_ideal 0 PULSE(0 3.3 10n 2n 2n 23n 50n)
+
+R_DRV0 clk_ideal drv0 25
+X_FFC0 drv0 rx0 FFC_120MM
+C_LOAD0 rx0 0 5p
+
+R_DRV22 clk_ideal drv22_a 25
+R_SER22 drv22_a drv22 22
+X_FFC22 drv22 rx22 FFC_120MM
+C_LOAD22 rx22 0 5p
+
+R_DRV33 clk_ideal drv33_a 25
+R_SER33 drv33_a drv33 33
+X_FFC33 drv33 rx33 FFC_120MM
+C_LOAD33 rx33 0 5p
+
+R_DRV47 clk_ideal drv47_a 25
+R_SER47 drv47_a drv47 47
+X_FFC47 drv47 rx47 FFC_120MM
+C_LOAD47 rx47 0 5p
+
+.tran 50p 130n 0 50p
+
+.control
+run
+set wr_singlescale
+set wr_vecnames
+wrdata data/05_i80_ffc.dat v(clk_ideal) v(rx0) v(rx22) v(rx33) v(rx47)
+quit
+.endc
+.end

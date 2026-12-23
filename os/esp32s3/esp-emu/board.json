@@ -1,0 +1,17 @@
+{
+  "parts": {},
+  "devices": {
+    "pca9555": {
+      "type": "regfile",
+      "i2c": 0,
+      "addr": "0x20",
+      "fill": 255
+    },
+    "tsc2007": {
+      "type": "regfile",
+      "i2c": 0,
+      "addr": "0x48",
+      "fill": 0
+    }
+  }
+}

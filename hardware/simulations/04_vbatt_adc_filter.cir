@@ -1,0 +1,24 @@
+* LUNACADE Rev 0.1 - Circuit 04: Battery Sense Divider & ADC1 Anti-Aliasing Filter
+* VBAT (3.0V-4.2V + 100mVpp 100kHz ripple) -> 100k/100k divider + 100nF -> GPIO6 (ADC1_CH5).
+
+V_AC vbat_ac 0 DC 3.7 AC 1
+R1_AC vbat_ac adc_ac 100k
+R2_AC adc_ac 0 100k
+C1_AC adc_ac 0 100n
+
+V_STEP vbat_dc 0 PULSE(3.0 4.2 5m 100u 100u 60m 100m)
+V_RIP vbat_tr vbat_dc SIN(0 0.05 100k)
+R1_TR vbat_tr adc_tr 100k
+R2_TR adc_tr 0 100k
+C1_TR adc_tr 0 100n IC=1.50
+
+.control
+set wr_singlescale
+set wr_vecnames
+ac dec 100 0.1 1meg
+wrdata data/04_vbatt_ac.dat vdb(adc_ac) vp(adc_ac)
+tran 1u 55m 0 1u uic
+wrdata data/04_vbatt_tran.dat v(vbat_tr) v(adc_tr)
+quit
+.endc
+.end

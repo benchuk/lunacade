@@ -1,0 +1,71 @@
+LUNACADE — License
+==================
+
+Copyright (c) 2026 Ben / 2bitornot2bit.com
+
+LUNACADE is released as open source under three licenses, depending on the
+kind of material. Each license's full official text is linked below; the
+linked texts are the authoritative versions.
+
+
+1. Software — MIT License
+-------------------------
+Applies to: os/  (LunaOS, the desktop simulator, the ESP32-S3 firmware,
+Lua games and scripts, and build/run scripts), unless a file or directory
+carries its own license notice.
+
+Third-party software vendored under os/third_party/ keeps its own license;
+see THIRD_PARTY_NOTICES.md.
+
+MIT License
+
+Copyright (c) 2026 Ben / 2bitornot2bit.com
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+2. Hardware — CERN Open Hardware Licence Version 2, Strongly Reciprocal
+   (CERN-OHL-S-2.0)
+------------------------------------------------------------------------
+Applies to: hardware/  (KiCad schematics, PCB layouts, 3D models, BOM,
+SPICE simulations) and enclosure/ (Blender model, STL files, generator
+scripts).
+
+Full license text: https://ohwr.org/cern_ohl_s_v2.txt
+                   https://cern-ohl.web.cern.ch/
+
+Copyright (c) 2026 Ben / 2bitornot2bit.com
+Source location: https://github.com/benchuk/lunacade
+
+
+3. Documentation and artwork — Creative Commons Attribution-ShareAlike 4.0
+   International (CC BY-SA 4.0)
+-------------------------------------------------------------------------
+Applies to: docs/ (build journal, plans and notes), branding/ (logo and
+brand assets), marketing/ (brochures and promotional renders), and the
+root README.md and PLAN.md.
+
+Full license text: https://creativecommons.org/licenses/by-sa/4.0/legalcode
+
+Copyright (c) 2026 Ben / 2bitornot2bit.com
+
+
+If a file is not covered by the directories above, it is licensed under the
+license of the directory it belongs to; when in doubt, ask via the project
+repository.

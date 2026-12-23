@@ -1,0 +1,41 @@
+Board,Category,Designator,Part / Value,Package,Qty,Source,LCSC / Part No.,JLCPCB Tier,Est. Unit USD (5x),Est. Unit USD (50x),URL / Notes
+Main,MCU,U1,ESP32-S3-WROOM-1-N16R8,Module-41P,1,LCSC,C2913202,Extended,4.10,3.50,https://www.lcsc.com/product-detail/C2913202.html
+Main,IO Expander,U2,PCA9555PWR (16-bit I2C),TSSOP-24,1,LCSC,C2864778,Extended,0.55,0.38,https://www.lcsc.com/product-detail/C2864778.html
+Main,Touch IC,U3,TSC2007IPWR (I2C Resistive Touch),TSSOP-16,1,LCSC,C38398,Extended,0.95,0.68,https://www.lcsc.com/product-detail/C38398.html
+Main,Audio Amp,U4,MAX98357AETE+T (I2S 3.2W Class-D),TQFN-16,1,LCSC,C910544,Extended,1.85,1.35,https://www.lcsc.com/product-detail/C910544.html
+Main,Charger,U5,TP4056-42-ESOP8 (1A LiPo Charger),ESOP-8,1,LCSC,C16581,Basic,0.18,0.11,https://www.lcsc.com/product-detail/C16581.html
+Main,Regulator,U6,TPS63020DSJR (3.3V >2A Buck-Boost),VSON-10,1,LCSC,C15483,Extended,1.90,1.35,https://www.lcsc.com/product-detail/C15483.html
+Main,ESD,U7,USBLC6-2SC6 (USB ESD Protection),SOT-23-6,1,LCSC,C7519,Basic,0.14,0.08,https://www.lcsc.com/product-detail/C7519.html
+Main,Sensor,U8,DRV5032AJDBZR (Hall Lid Switch),SOT-23-3,1,LCSC,C266120,Extended,0.55,0.38,https://www.lcsc.com/product-detail/C266120.html
+Main,Connector,J1,TYPE-C-31-M-12 (USB-C 16-Pin),SMD-16P,1,LCSC,C165948,Basic,0.22,0.14,https://www.lcsc.com/product-detail/C165948.html
+Main,Connector,J2,TF-01A (microSD Push-Push Socket),SMD,1,LCSC,C91145,Extended,0.32,0.22,https://www.lcsc.com/product-detail/C91145.html
+Main,Connector,J3,ZX-0.5FPC-2H-QFX24P (24P 0.5mm FFC),FPC-24P,1,LCSC,C19191113,Extended,0.35,0.22,https://www.lcsc.com/product-detail/C19191113.html
+Main,Connector,J4,JST-PH 2-Pin SMD (Battery),PH-2P-SMD,1,LCSC,C295747,Extended,0.18,0.11,https://www.lcsc.com/product-detail/C295747.html
+Main,Connector,J5,JST-PH 2-Pin SMD (Speaker),PH-2P-SMD,1,LCSC,C295747,Extended,0.18,0.11,https://www.lcsc.com/product-detail/C295747.html
+Main,Connector,J6,Bottom LCD + Touch 18P Header/FPC,2.54mm/FPC,1,LCSC,Generic/PinHeader,THT/SMD,0.20,0.12,Matches 3.2in SPI + 4-wire touch
+Main,Connector,J7-J8,Analog Stick 4-Pin Headers (2x),PH/2.54mm,2,LCSC,Generic/PinHeader,THT,0.15,0.08,Left & Right stick breakout
+Main,Switch,SW1,MSK12C02 (Power Slide Switch),SMD-7P,1,LCSC,C431540,Basic,0.14,0.09,https://www.lcsc.com/product-detail/C431540.html
+Main,Switch,SW2-SW16,TS-1187A-B-A-B (Tactile Switches),5.1x5.1mm SMD,15,LCSC,C318884,Basic,0.60,0.35,D-Pad(4)+ABXY(4)+L/R(2)+Start/Sel/Home/Boot/Rst
+Main,MOSFET,Q1,AO3401A (P-MOSFET Load Sharing),SOT-23-3,1,LCSC,C15127,Basic,0.08,0.05,https://www.lcsc.com/product-detail/C15127.html
+Main,MOSFET,Q2,AO3400A (N-MOSFET Bottom BL PWM),SOT-23-3,1,LCSC,C20917,Basic,0.07,0.04,https://www.lcsc.com/product-detail/C20917.html
+Main,Diode,D1,SS34 (3A Schottky Power Path),SMA,1,LCSC,C84635,Basic,0.09,0.05,https://www.lcsc.com/product-detail/C84635.html
+Main,Inductor,L1,ASPIAIG-F4020-1R5M-T (1.5uH 4A),4020 SMD,1,LCSC,C2045707,Extended,0.35,0.22,https://www.lcsc.com/product-detail/C2045707.html
+Main,LED,D2,Red 0603 LED (CHRG),0603,1,LCSC,C2286,Basic,0.02,0.01,Charging status
+Main,LED,D3,Green 0603 LED (STDBY/PWR),0603,1,LCSC,C72043,Basic,0.02,0.01,Charge full / Power
+Main,Passives,R*,0603 Resistors (5.1k/10k/4.7k/1.2k/56k/100k/1k/10R),0603,24,LCSC,C23186/C25804/C23162/C22765/C23206/C25803/C21190/C22859,Basic,0.25,0.12,All JLCPCB Basic Library
+Main,Passives,C*,0603 Capacitors (100nF/1uF/10uF/22uF),0603,22,LCSC,C14663/C15849/C19702/C59461,Basic,0.35,0.18,All JLCPCB Basic Library
+Top,Connector,J1,ZX-0.5FPC-2H-QFX24P (24P 0.5mm FFC),FPC-24P,1,LCSC,C19191113,Extended,0.35,0.22,https://www.lcsc.com/product-detail/C19191113.html
+Top,Connector,J2,FPC-05F-40PH20 (40P 0.5mm Top LCD),FPC-40P,1,LCSC,C2856812,Extended,0.45,0.28,https://www.lcsc.com/product-detail/C2856812.html
+Top,MOSFET,Q1,AO3400A (N-MOSFET Top BL PWM),SOT-23-3,1,LCSC,C20917,Basic,0.07,0.04,https://www.lcsc.com/product-detail/C20917.html
+Top,Passives,R*/C*,0603 Resistors & Caps (10k/10R/100nF/10uF),0603,7,LCSC,C25804/C22859/C14663/C19702,Basic,0.12,0.06,All JLCPCB Basic Library
+Off-Board,Display,DISP_TOP,3.5" IPS 480x320 ST7796S Parallel LCD,Module,1,AliExpress,32634751390,Off-Board,8.50,7.20,https://www.aliexpress.com/item/32634751390.html
+Off-Board,Display,DISP_BOT,3.2" IPS 320x240 SPI + Resistive Touch,Module,1,AliExpress,1005010394764626,Off-Board,6.50,5.40,https://www.aliexpress.com/item/1005010394764626.html
+Off-Board,Battery,BAT1,3.7V 3000mAh LiPo w/ PCM & JST-PH 2.0,Pouch,1,AliExpress,1005008218024646,Off-Board,4.80,3.80,https://www.aliexpress.com/item/1005008218024646.html
+Off-Board,Controls,JOY1-2,PSP-2000 3D Analog Thumbsticks (2x),Module,2,AliExpress,1005009566435970,Off-Board,2.80,2.00,https://www.aliexpress.com/item/1005009566435970.html
+Off-Board,Audio,SPK1,8 Ohm 1W/2W Mini Speaker w/ JST 2P,Speaker,1,AliExpress,1005008790522171,Off-Board,1.50,1.00,https://www.aliexpress.com/item/1005008790522171.html
+Off-Board,Cable,FFC1,24-Pin 0.5mm FFC Ribbon Cable (100-150mm Type-A),FFC,1,AliExpress,1005007639281386,Off-Board,0.45,0.25,https://www.aliexpress.com/item/1005007639281386.html
+Off-Board,Mechanical,HINGE1-2,Mini Metal Hinges (Pair) for Clamshell,Hardware,2,AliExpress,1005007869279850,Off-Board,1.40,0.90,https://www.aliexpress.com/item/1005007869279850.html
+Off-Board,Mechanical,INS1,M2 Brass Heat-Set Inserts (8x used),Hardware,1,AliExpress,1005010346659209,Off-Board,0.50,0.30,https://www.aliexpress.com/item/1005010346659209.html
+Off-Board,Mechanical,SCR1,M2 Hex Socket Screws (8x used),Hardware,1,AliExpress,1005006419395125,Off-Board,0.40,0.25,https://www.aliexpress.com/item/1005006419395125.html
+Off-Board,Mechanical,MAG1,N52 Neodymium Magnet (Lid Sensor),Hardware,1,AliExpress,1005010128459580,Off-Board,0.20,0.10,https://www.aliexpress.com/item/1005010128459580.html
+Fab,PCB,PCB1-2,JLCPCB Main (4L) + Top (2L) + PCBA Amortized,PCB/PCBA,1,JLCPCB,JLCPCB,Fab,6.50,3.20,2-board set; 3D printed case ~$2 extra

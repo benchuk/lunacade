@@ -1,0 +1,54 @@
+* LUNACADE Rev 0.1 - Circuit 03: Backlight PWM MOSFET Driver (AO3400A)
+* TOP_BL_PWM: 3.3V, 20kHz (50us period), 25% / 50% / 80% duty cycles.
+* Driver: AO3400A N-MOSFET, R_G=100 Ohm, R_PD=10k Ohm.
+* Load: 3.5" LCD backlight LED string (Vf ~ 3.0V @ 60-100mA) + 10 Ohm current-limit resistor.
+* Supply cases: VBAT_SYS = 3.7V (nominal LiPo) and 4.2V (full charge).
+
+.model NMOS_AO3400A NMOS(LEVEL=1 VTO=1.05 KP=65 GAMMA=0.4 PHI=0.6 LAMBDA=0.02 RD=0.015 RS=0.015 CGSO=450p CGDO=120p)
+.model D_WLED D(IS=1e-18 N=2.65 RS=1.5 CJO=30p)
+
+.subckt BL_CHANNEL vdd pwm_in drain_out gate_out
+R_G pwm_in gate_out 100
+R_PD pwm_in 0 10k
+M_Q1 drain_out gate_out 0 0 NMOS_AO3400A
+R_LIM vdd led_a 10
+D_LED led_a drain_out D_WLED
+.ends
+
+V_37 vdd37 0 DC 3.7
+V_42 vdd42 0 DC 4.2
+
+* 20kHz PWM sources (period 50us, 10ns rise/fall)
+V_PWM25 pwm25 0 PULSE(0 3.3 5u 10n 10n 12.5u 50u)
+V_PWM50 pwm50 0 PULSE(0 3.3 5u 10n 10n 25.0u 50u)
+V_PWM80 pwm80 0 PULSE(0 3.3 5u 10n 10n 40.0u 50u)
+
+* Current sense zero-volt sources for each branch
+V_S37_25 vdd37 v37_25 DC 0
+X_37_25 v37_25 pwm25 d37_25 g37_25 BL_CHANNEL
+
+V_S37_50 vdd37 v37_50 DC 0
+X_37_50 v37_50 pwm50 d37_50 g37_50 BL_CHANNEL
+
+V_S37_80 vdd37 v37_80 DC 0
+X_37_80 v37_80 pwm80 d37_80 g37_80 BL_CHANNEL
+
+V_S42_25 vdd42 v42_25 DC 0
+X_42_25 v42_25 pwm25 d42_25 g42_25 BL_CHANNEL
+
+V_S42_50 vdd42 v42_50 DC 0
+X_42_50 v42_50 pwm50 d42_50 g42_50 BL_CHANNEL
+
+V_S42_80 vdd42 v42_80 DC 0
+X_42_80 v42_80 pwm80 d42_80 g42_80 BL_CHANNEL
+
+.tran 50n 160u 0 50n
+
+.control
+run
+set wr_singlescale
+set wr_vecnames
+wrdata data/03_backlight_pwm.dat v(pwm50) v(g37_50) v(d37_50) i(V_S37_25) i(V_S37_50) i(V_S37_80) i(V_S42_25) i(V_S42_50) i(V_S42_80) v(d42_80)
+quit
+.endc
+.end

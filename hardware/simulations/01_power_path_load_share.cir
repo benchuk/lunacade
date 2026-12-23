@@ -1,0 +1,48 @@
+* LUNACADE Rev 0.1 - Circuit 01: USB-C / LiPo Load-Sharing Power Path
+* Compares R_GPD = 100k (Rev 0.1) vs R_GPD = 10k (Rev 0.2 recommended fix)
+* showing how SS34 Schottky reverse leakage (~20-30uA) interacts with R_GPD!
+* Events: USB plugged in 0..5ms, unplugged 5..10ms, replugged 10..15ms.
+
+.model D_SS34 D(IS=2.5e-5 N=1.05 RS=0.055 CJO=200p VJ=0.4 M=0.4 BV=40 IBV=1m)
+.model D_BODY D(IS=1e-11 N=1.08 RS=0.08 CJO=150p)
+.model PMOS_AO3401A PMOS(LEVEL=1 VTO=-0.95 KP=48 GAMMA=0.4 PHI=0.6 LAMBDA=0.02 RD=0.025 RS=0.025 CGSO=450p CGDO=120p)
+.model SW_USB SW(RON=0.12 ROFF=100Meg VT=2.5 VH=0.1)
+
+.subckt POWER_PATH usb_raw usb_ctrl vbus vbat_sys vbat ibat_sense_out R_PULL=100k
+S_USB usb_raw vbus usb_ctrl 0 SW_USB
+C_VBUS vbus 0 10n IC=5.0
+R_GPD vbus 0 {R_PULL}
+D1 vbus vbat_sys D_SS34
+V_BAT_SRC vbat_int 0 DC 3.7
+R_BAT_INT vbat_int vbat_s 0.06
+V_IBAT vbat_s vbat DC 0
+M_Q1 vbat vbus vbat_sys vbat_sys PMOS_AO3401A
+D_Q1_BODY vbat vbat_sys D_BODY
+C_BULK1 vbat_sys c1_esr 22u IC=4.67
+R_ESR1 c1_esr 0 0.015
+C_BULK2 vbat_sys c2_esr 10u IC=4.67
+R_ESR2 c2_esr 0 0.020
+I_SYS vbat_sys 0 DC 0.4
+* Mirror battery current as voltage (1V = 1A) for clean wrdata export
+H_IBAT ibat_sense_out 0 V_IBAT 1
+.ends
+
+V_USB_SRC usb_raw 0 DC 5.0
+V_USB_CTRL usb_ctrl 0 PULSE(5 0 5m 20u 20u 5m 20m)
+
+* Branch A: Rev 0.1 (R_GPD = 100k)
+X_100K usb_raw usb_ctrl vbus_100k vsys_100k vbat_100k ibat_100k POWER_PATH R_PULL=100k
+
+* Branch B: Rev 0.2 Recommended (R_GPD = 10k)
+X_10K  usb_raw usb_ctrl vbus_10k  vsys_10k  vbat_10k  ibat_10k  POWER_PATH R_PULL=10k
+
+.tran 2u 15m 0 2u uic
+
+.control
+run
+set wr_singlescale
+set wr_vecnames
+wrdata data/01_power_path.dat v(vbus_100k) v(vsys_100k) v(ibat_100k) v(vbus_10k) v(vsys_10k) v(ibat_10k)
+quit
+.endc
+.end

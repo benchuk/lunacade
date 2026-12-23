@@ -1,0 +1,6 @@
+#VRML V2.0 utf8
+# LUNACADE 3D Model: R_0603
+Transform { translation 0.00000 -0.00000 0.07874 children [ Shape { appearance Appearance { material Material { diffuseColor 0.940 0.940 0.920 specularColor 0.200 0.200 0.200 shininess 0.200 ambientIntensity 0.350 } } geometry Box { size 0.36220 0.32283 0.14173 } } ] }
+Transform { translation 0.00000 -0.00000 0.16929 children [ Shape { appearance Appearance { material Material { diffuseColor 0.110 0.110 0.120 specularColor 0.220 0.220 0.240 shininess 0.350 ambientIntensity 0.250 } } geometry Box { size 0.35433 0.31496 0.03937 } } ] }
+Transform { translation -0.25984 -0.00000 0.09449 children [ Shape { appearance Appearance { material Material { diffuseColor 0.680 0.700 0.740 specularColor 0.920 0.940 0.970 shininess 0.780 ambientIntensity 0.300 } } geometry Box { size 0.16535 0.33858 0.18898 } } ] }
+Transform { translation 0.25984 -0.00000 0.09449 children [ Shape { appearance Appearance { material Material { diffuseColor 0.680 0.700 0.740 specularColor 0.920 0.940 0.970 shininess 0.780 ambientIntensity 0.300 } } geometry Box { size 0.16535 0.33858 0.18898 } } ] }

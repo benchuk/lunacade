@@ -1,0 +1,7 @@
+#VRML V2.0 utf8
+# LUNACADE 3D Model: LED_0603_Red
+Transform { translation 0.00000 -0.00000 0.05512 children [ Shape { appearance Appearance { material Material { diffuseColor 0.940 0.940 0.920 specularColor 0.200 0.200 0.200 shininess 0.200 ambientIntensity 0.350 } } geometry Box { size 0.62992 0.33071 0.11024 } } ] }
+Transform { translation -0.28346 -0.00000 0.06299 children [ Shape { appearance Appearance { material Material { diffuseColor 0.680 0.700 0.740 specularColor 0.920 0.940 0.970 shininess 0.780 ambientIntensity 0.300 } } geometry Box { size 0.11811 0.33858 0.12598 } } ] }
+Transform { translation 0.28346 -0.00000 0.06299 children [ Shape { appearance Appearance { material Material { diffuseColor 0.680 0.700 0.740 specularColor 0.920 0.940 0.970 shininess 0.780 ambientIntensity 0.300 } } geometry Box { size 0.11811 0.33858 0.12598 } } ] }
+Transform { translation 0.00000 -0.00000 0.13386 children [ Shape { appearance Appearance { material Material { diffuseColor 0.860 0.680 0.220 specularColor 0.950 0.820 0.400 shininess 0.720 ambientIntensity 0.350 } } geometry Box { size 0.11024 0.11024 0.04724 } } ] }
+Transform { translation 0.00000 -0.00000 0.20472 children [ Shape { appearance Appearance { material Material { diffuseColor 0.880 0.100 0.100 specularColor 0.900 0.500 0.500 shininess 0.800 ambientIntensity 0.350 emissiveColor 0.220 0.020 0.020 transparency 0.320 } } geometry Box { size 0.39370 0.30709 0.18898 } } ] }
