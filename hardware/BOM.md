@@ -1,4 +1,4 @@
-# LUNACADE Verified Bill of Materials (Rev 0.1)
+# LUNACADE Verified Bill of Materials (Rev 0.2)
 
 All LCSC part numbers below are verified against LCSC / JLCPCB Basic & Extended libraries, and all AliExpress links are verified regular product URLs.
 
@@ -26,8 +26,8 @@ All LCSC part numbers below are verified against LCSC / JLCPCB Basic & Extended 
 | Main | `D1` | **SS34** (3A Schottky Power-Path Diode) | SMA | 1 | **C84635** | Basic | $0.09 | $0.05 |
 | Main | `L1` | **ASPIAIG-F4020-1R5M-T** (1.5 µH 4 A Shielded Inductor) | 4020 SMD | 1 | **C2045707** | Extended | $0.35 | $0.22 |
 | Main | `D2, D3` | Red (`C2286`) + Green (`C72043`) Status LEDs | 0603 | 2 | **C2286 / C72043** | Basic | $0.04 | $0.02 |
-| Main + Top | `R*, C*` | 0603 Basic Passives (5.1k `C23186`, 10k `C25804`, 4.7k `C23162`, 1.2k `C22765`, 56k `C23206`, 100k `C25803`, 1k `C21190`, 10Ω `C22859`; 100nF `C14663`, 1µF `C15849`, 10µF `C19702`, 22µF `C59461`) | 0603 | ~53 | Basic Set | Basic | $0.72 | $0.36 |
-| **Subtotal** | | **Board Electronics (Main + Top)** | | | | | **$14.43** | **$10.35** |
+| Main + Top | `R*, C*` | 0603 Basic Passives (5.1k `C23186`, 10k `C25804` incl. Rev 0.2 `R6` gate pulldown, **47Ω `C23182` ×10 Rev 0.2 `R22–R31` i80 damping**, 4.7k `C23162`, 1.2k `C22765`, 56k `C23206`, 100k `C25803`, 1k `C21190`, 10Ω `C22859`; 100nF `C14663`, 1µF `C15849`, 10µF `C19702`, 22µF `C59461`) | 0603 | 63 | Basic Set | Basic | $0.74 | $0.37 |
+| **Subtotal** | | **Board Electronics (Main + Top)** | | | | | **$14.45** | **$10.36** |
 
 ---
 
@@ -56,6 +56,6 @@ All LCSC part numbers below are verified against LCSC / JLCPCB Basic & Extended 
 | Off-Board Parts (AliExpress) | $25.65 | $20.30 |
 | JLCPCB PCBs (4L Main + 2L Top) + PCBA Setup Amortized | $6.50 | $3.20 |
 | 3D-Printed Enclosure + Snap-In Click-Detent Hinge (~140 g PETG/PLA at home) | $2.00 | $1.80 |
-| **Total per LUNACADE Unit** | **~$48.58** | **~$35.65** |
+| **Total per LUNACADE Unit** | **~$48.60** | **~$35.66** |
 
 > **Hinge Note:** The clamshell hinge is **100% 3D-printed** as part of the enclosure (integrated 0°/130° radial click-detent bores + snap-in compliant PETG split axle pins in `enclosure/stl/lunacade-hinge-pins.stl`). **Zero external hinge hardware** is required.

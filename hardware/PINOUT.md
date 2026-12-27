@@ -1,4 +1,4 @@
-# LUNACADE Pinout Specification (Rev 0.1)
+# LUNACADE Pinout Specification (Rev 0.2)
 
 MCU: **ESP32-S3-WROOM-1-N16R8** (16 MB Quad Flash, 8 MB Octal PSRAM).
 
@@ -28,7 +28,7 @@ MCU: **ESP32-S3-WROOM-1-N16R8** (16 MB Quad Flash, 8 MB Octal PSRAM).
 | `GPIO9` | 17 | `I2C_SCL` | Shared I2C Clock | 4.7 kΩ pull-up to 3V3 (PCA9555 + TSC2007) |
 | `GPIO10` | 18 | `IO_INT` | `PCA9555` Interrupt (active-low) | `RTC_GPIO10` — wakes CPU on any button or touch |
 | `GPIO11` | 19 | `BOT_DC` | Bottom LCD Data/Command | SPI3 control |
-| `GPIO12` | 20 | `TOP_D0` | Top LCD i80 Data 0 | Via 24-pin FFC |
+| `GPIO12` | 20 | `MCU_TOP_D0` → `R22 (47Ω)` → `TOP_D0` | Top LCD i80 Data 0 | Via 47Ω (`C23182`) + 24-pin FFC |
 | `GPIO13` | 21 | `TOP_D1` | Top LCD i80 Data 1 | Via 24-pin FFC |
 | `GPIO14` | 22 | `TOP_D2` | Top LCD i80 Data 2 | Via 24-pin FFC |
 | `GPIO15` | 8 | `TOP_D3` | Top LCD i80 Data 3 | Via 24-pin FFC |
@@ -39,8 +39,8 @@ MCU: **ESP32-S3-WROOM-1-N16R8** (16 MB Quad Flash, 8 MB Octal PSRAM).
 | `GPIO20` | 14 | `USB_D+` | Native USB 1.1 OTG D+ | Via `USBLC6-2SC6` ESD |
 | `GPIO21` | 23 | `TOP_D7` | Top LCD i80 Data 7 | Via 24-pin FFC |
 | `GPIO35–37` | 28–30 | **NC (RESERVED)** | **Octal PSRAM internal** | **DO NOT CONNECT** |
-| `GPIO38` | 31 | `TOP_WR` | Top LCD i80 Write Strobe (20 MHz) | Shielded by GND on FFC pins 14 & 16 |
-| `GPIO39` | 32 | `TOP_DC` | Top LCD i80 Data/Command | Via 24-pin FFC |
+| `GPIO38` | 31 | `MCU_TOP_WR` → `R30 (47Ω)` → `TOP_WR` | Top LCD i80 Write Strobe (20 MHz) | 47Ω (`C23182`) damped; shielded by GND on FFC pins 14 & 16 |
+| `GPIO39` | 32 | `MCU_TOP_DC` → `R31 (47Ω)` → `TOP_DC` | Top LCD i80 Data/Command | 47Ω (`C23182`) damped; via 24-pin FFC |
 | `GPIO40` | 33 | `SD_CS` | microSD SPI Chip Select | 10 kΩ pull-up |
 | `GPIO41` | 34 | `TOP_BL_PWM` | Top LCD Backlight PWM | Drives `AO3400A` on top adapter, 10 kΩ pull-down |
 | `GPIO42` | 35 | `SPI_SCK` | Shared SPI3 Clock | Bottom LCD + microSD |
@@ -104,3 +104,6 @@ MCU: **ESP32-S3-WROOM-1-N16R8** (16 MB Quad Flash, 8 MB Octal PSRAM).
 | 22 | `VBAT_SYS` | Backlight LED anode rail (3.3–5.0 V) |
 | 23 | `VBAT_SYS` | Backlight LED anode rail (parallel) |
 | 24 | `GND` | Outer EMI shield / Backlight return |
+
+
+> **Rev 0.2 i80 Series Termination Note:** All 10 ESP32-S3-driven top-display bus lines (`TOP_D0..D7`, `TOP_WR`, `TOP_DC`) pass through 47 Ω 0603 ±1% source-termination resistors (`R22–R31`, LCSC `C23182`) placed adjacent to `U1` (`MCU_TOP_*` → `TOP_*`). `TOP_LCD_CS` and `LCD_RST` are driven by the `PCA9555` I2C I/O expander (`U2`) at low I2C update speeds and intentionally omit series damping resistors. There is no `RD` line on the 24-pin hinge FFC.

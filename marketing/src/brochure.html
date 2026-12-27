@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>LUNACADE brochure</title>
+<style>
+@page { size: 297mm 210mm; margin: 0; }
+:root{
+  --navy:#0d0a22; --navy2:#1a1440; --cyan:#3DF5FF; --violet:#8B5CFF; --mag:#FF3DB8;
+  --yellow:#FFE45C; --green:#7CFF6B; --text:#EDEBFF; --muted:#B9B3E8;
+  --grad: linear-gradient(90deg,#3DF5FF 0%,#8B5CFF 55%,#FF3DB8 100%);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--navy);}
+body{font-family:'Nunito',sans-serif;font-weight:600;color:var(--text);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{width:297mm;height:210mm;position:relative;overflow:hidden;page-break-after:always;
+  background: radial-gradient(ellipse at 30% 20%, #241a5c 0%, #120d2e 45%, #090716 100%);
+  padding:16mm 18mm;}
+.page:last-child{page-break-after:auto}
+.stars{position:absolute;inset:0;pointer-events:none;z-index:0}
+.stars i{position:absolute;display:block}
+.content{position:relative;z-index:2;height:100%}
+h1,h2,h3{font-family:'Fredoka',sans-serif;font-weight:700;line-height:1.02}
+h2{font-size:50pt;letter-spacing:-.5pt}
+.kicker{font-family:'Orbitron',sans-serif;font-weight:800;letter-spacing:4pt;font-size:10pt;color:var(--cyan);text-transform:uppercase;margin-bottom:4mm}
+p.lead{font-size:15pt;line-height:1.4;color:var(--text);font-weight:600}
+.muted{color:var(--muted)}
+.tag{position:absolute;font-family:'Orbitron',sans-serif;font-size:7pt;letter-spacing:2pt;color:#cfc9ff;
+  background:rgba(13,10,34,.75);border:1px solid rgba(185,179,232,.4);border-radius:20px;padding:1.4mm 3mm;z-index:5}
+.img{border-radius:8mm;overflow:hidden;position:relative;box-shadow:0 0 0 1.2mm rgba(139,92,255,.35),0 8mm 20mm rgba(0,0,0,.5)}
+.img img{display:block;width:100%;height:100%;object-fit:cover}
+.dots{display:inline-flex;gap:2mm;vertical-align:middle}
+.dots b{width:4mm;height:4mm;border-radius:50%;display:inline-block}
+.pg{position:absolute;bottom:7mm;right:18mm;font-family:'Orbitron';font-size:8pt;color:#7d76b8;letter-spacing:2pt;z-index:3}
+.foot-logo{position:absolute;bottom:6mm;left:18mm;height:7mm;z-index:3;opacity:.9}
+
+/* cover */
+.cover .logo{width:135mm;display:block;margin-left:-4mm;margin-top:-4mm}
+.cover h1{font-size:44pt;margin-top:4mm;width:135mm}
+.cover .hero{position:absolute;right:-12mm;top:2mm;width:158mm;height:119mm}
+.cover .sub{font-size:14.5pt;font-weight:700;max-width:125mm;margin-top:5mm;line-height:1.35}
+.pill{display:inline-block;font-family:'Fredoka';font-weight:600;font-size:12pt;padding:2mm 5mm;border-radius:30px;margin:0 2mm 2mm 0;color:#0d0a22}
+.cover .pills{margin-top:6mm;width:140mm}
+.cover .band{position:absolute;left:-18mm;right:-18mm;bottom:-20mm;height:28mm;padding-bottom:4mm;background:var(--grad);display:flex;align-items:center;justify-content:center;gap:10mm}
+.cover .band span{font-family:'Orbitron';font-weight:900;font-size:12pt;letter-spacing:5pt;color:#0d0a22}
+
+/* fold page */
+.fold .imgwrap{position:absolute;left:0;right:0;top:36mm;height:96mm}
+.cards{display:grid;gap:5mm}
+.card{background:rgba(32,25,74,.92);border:1px solid rgba(185,179,232,.22);border-radius:6mm;padding:5mm 6mm}
+.card h3{font-size:16pt;margin-bottom:1.5mm}
+.card p{font-size:11.5pt;line-height:1.38;color:#dcd8ff}
+.fold .cards{position:absolute;left:0;right:0;bottom:2mm;grid-template-columns:repeat(3,1fr)}
+.num{font-family:'Orbitron';font-weight:900}
+.chip{display:inline-block;font-family:'Orbitron';font-weight:700;font-size:8pt;letter-spacing:1pt;border-radius:4px;padding:.8mm 2mm;color:#0d0a22;margin-right:1.5mm}
+
+/* AI page */
+.ai .left{position:absolute;left:0;top:0;width:118mm}
+.ai .kid{position:absolute;right:0;top:0;width:136mm;height:102mm}
+.ai .steps{position:absolute;left:0;right:0;bottom:2mm;display:grid;grid-template-columns:1fr 1fr 1fr;gap:7mm}
+.step{border-radius:6mm;padding:5mm 6mm 5mm;position:relative;min-height:56mm}
+.step .n{position:absolute;top:-7mm;left:6mm;width:14mm;height:14mm;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Orbitron';font-weight:900;font-size:16pt;color:#0d0a22}
+.step h3{font-size:21pt;margin:6mm 0 2mm}
+.step p{font-size:11.5pt;line-height:1.38}
+.step .say{margin-top:3mm;font-family:'JetBrains Mono';font-size:9pt;background:rgba(0,0,0,.35);border-radius:3mm;padding:2mm 3mm;color:#fff}
+.arrow{position:absolute;right:-6.5mm;top:24mm;font-family:'Fredoka';font-size:22pt;font-weight:700;color:#fff;z-index:3}
+
+/* features */
+.feat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:5mm;margin-top:8mm}
+.feat{background:rgba(32,25,74,.92);border:1px solid rgba(185,179,232,.22);border-radius:6mm;padding:6mm;height:57mm}
+.feat .ic{width:16mm;height:16mm;border-radius:4mm;display:flex;align-items:center;justify-content:center;margin-bottom:3mm}
+.feat .ic svg{width:9mm;height:9mm}
+.feat h3{font-size:16pt;margin-bottom:1.2mm}
+.feat p{font-size:11.5pt;line-height:1.35;color:#dcd8ff}
+
+/* make it yours */
+.yours .colors{position:absolute;left:0;right:0;top:32mm;height:76mm}
+.yours .row{position:absolute;left:0;right:0;bottom:2mm;display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:5mm}
+.yours .ach{height:100%;min-height:50mm}
+.themes{display:flex;gap:2mm;margin-top:3mm}
+.theme{flex:1;border-radius:3mm;height:13mm;display:flex;align-items:flex-end;justify-content:center;font-family:'Fredoka';font-weight:600;font-size:8pt;padding-bottom:1mm}
+
+/* open source */
+.open .left{position:absolute;left:0;top:0;width:128mm}
+.open .exploded{position:absolute;right:0;top:0;width:128mm;height:118mm}
+.code{white-space:pre;font-family:'JetBrains Mono';font-size:11.5pt;line-height:1.55;background:#07051a;border:1px solid rgba(61,245,255,.35);border-radius:5mm;padding:5mm 6mm;margin-top:6mm;color:#cfd2ff}
+.code .k{color:#FF3DB8}.code .f{color:#3DF5FF}.code .s{color:#FFE45C}.code .c{color:#7d76b8}.code .n{color:#7CFF6B}
+.openlist{position:absolute;left:0;right:0;bottom:6mm;display:grid;grid-template-columns:repeat(3,1fr);gap:5mm}
+
+/* closing */
+.close .center{text-align:center;position:absolute;left:0;right:0;top:12mm}
+.close .logo{width:190mm;margin-top:-6mm}
+.close h2{font-size:58pt;margin-top:5mm}
+.close .links{display:flex;justify-content:center;gap:8mm;margin-top:9mm}
+.link{background:rgba(255,255,255,.07);border:1.5px solid rgba(61,245,255,.5);border-radius:8mm;padding:5mm 9mm;text-align:left;display:flex;align-items:center;gap:5mm}
+.link .ic{width:14mm;height:14mm;border-radius:4mm;display:flex;align-items:center;justify-content:center}
+.link .ic svg{width:9mm;height:9mm}
+.link .t{font-family:'Fredoka';font-weight:700;font-size:17pt}
+.link .s{font-size:10pt;color:var(--muted);font-weight:700;letter-spacing:.3pt}
+.disclaimer{position:absolute;left:0;right:0;bottom:6mm;text-align:center;font-size:8.5pt;color:#8a84c2;line-height:1.5}
+
+/* === flat-color overrides for simple PDF viewers (no blur/alpha on text) === */
+.grad{text-shadow:none !important;color:#3DF5FF}
+.img{box-shadow:none !important;border:1.2mm solid #4a3399}
+.img.hero{border:none}
+.tag{background:#120d2e;border:1px solid #6f68a8}
+.card,.feat{background:#201a4a;border:1px solid #3a3170}
+.step .say{background:#0d0a22}
+.code{border:1px solid #1f7f8a}
+.link{background:#1c1640;border:1.5px solid #2aa9b5}
+.link.pink{border-color:#b03a8a}
+.achcap{position:absolute;left:0;right:0;bottom:0;padding:2.5mm 5mm;background:#0d0a22;font-family:'Fredoka';font-weight:700;font-size:14pt}
+</style></head>
+<body>
+
+<!-- 1 COVER -->
+<section class="page cover"><div class="stars"></div><div class="content">
+  <img class="logo" src="logo-baked.png" alt="LUNACADE">
+  <h1>The pocket console<br>where <span class="grad">YOU</span><br>make the games.</h1>
+  <p class="sub muted">Fold it open. Play awesome arcade games. Dream up your own with AI, and share them with your friends.</p>
+  <div class="pills">
+    <span class="pill" style="background:var(--cyan)">2 screens</span><span class="pill" style="background:var(--yellow)">Folds like a clamshell</span><br>
+    <span class="pill" style="background:var(--green)">Make games with AI</span><span class="pill" style="background:var(--mag);color:#fff">100% open source</span>
+  </div>
+  <div class="img hero" style="box-shadow:none;border-radius:0;overflow:visible"><img src="hero-faded.png"></div>
+  <span class="tag" style="right:4mm;top:116mm">CONCEPT RENDER</span>
+  <div class="band"><span>FOLD IT</span><span class="dots"><b style="background:#0d0a22"></b></span><span>PLAY IT</span><span class="dots"><b style="background:#0d0a22"></b></span><span>MAKE IT</span><span class="dots"><b style="background:#0d0a22"></b></span><span>SHARE IT</span></div>
+</div></section>
+
+<!-- 2 FOLD IT -->
+<section class="page fold"><div class="stars"></div><div class="content">
+  <div class="kicker">Two screens · One fold</div>
+  <h2>Fold it. <span class="grad">Play it.</span></h2>
+  <div class="img imgwrap"><img src="../renders/render-fold.jpg" style="object-position:50% 55%"><span class="tag" style="right:5mm;bottom:5mm">CONCEPT RENDER</span></div>
+  <div class="cards">
+    <div class="card"><h3><span class="num grad">3.5"</span> Top screen</h3><p>That's where your game lives: big, bright and colorful.</p></div>
+    <div class="card"><h3><span class="num grad">3.2"</span> Touch screen</h3><p>Tap through games, menus and trophies. Some games use it too, for maps, items and secret extras!</p></div>
+    <div class="card"><h3><span class="num grad">Snap!</span> Close the lid</h3><p>Your game pauses and LUNACADE takes a nap. Open it up and keep playing.</p></div>
+  </div>
+</div><div class="pg">02</div></section>
+
+<!-- 3 AI -->
+<section class="page ai"><div class="stars"></div><div class="content">
+  <div class="left">
+    <div class="kicker">Game maker mode</div>
+    <h2>Make your own games <span class="grad">with AI</span></h2>
+    <p class="lead" style="margin-top:5mm">Got a wild game idea? Just describe it. An AI helper writes the code with you, and you play it on your LUNACADE. No experience needed!</p>
+  </div>
+  <div class="img kid"><img src="../renders/render-kid-maker.jpg"><span class="tag" style="left:5mm;bottom:5mm">CONCEPT ILLUSTRATION</span></div>
+  <div class="steps">
+    <div class="step" style="background:linear-gradient(160deg,#1fb8c9,#2d6fd6)"><div class="n" style="background:var(--yellow)">1</div><h3>Imagine</h3><p>Think up a game and tell the AI about it, in your own words.</p><div class="say">"A rocket that dodges space rocks and collects stars!"</div><div class="arrow">➜</div></div>
+    <div class="step" style="background:linear-gradient(160deg,#6a46e8,#9b3fd9)"><div class="n" style="background:var(--green)">2</div><h3>Build with AI</h3><p>The AI helps write your game in Lua, a simple coding language. Try it right away in the LUNACADE simulator on your computer. Tweak, test, repeat!</p><div class="arrow">➜</div></div>
+    <div class="step" style="background:linear-gradient(160deg,#c43fc9,#ff3d8b)"><div class="n" style="background:var(--cyan)">3</div><h3>Play &amp; share</h3><p>Send it to your device over USB-C and play. Then publish it to the LUNACADE store so friends can download it over WiFi.</p></div>
+  </div>
+</div><div class="pg">03</div></section>
+
+<!-- 4 FEATURES -->
+<section class="page feat-page"><div class="stars"></div><div class="content">
+  <div class="kicker">Everything you need</div>
+  <h2>Play <span class="grad">anywhere.</span></h2>
+  <p class="lead muted" style="max-width:200mm;margin-top:3mm">Fun, fast arcade games that fit in your pocket, on the couch, in the car or at a friend's place.</p>
+  <div class="feat-grid">
+    <div class="feat"><div class="ic" style="background:var(--cyan)"><svg viewBox="0 0 24 24" fill="none" stroke="#0d0a22" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="9" rx="1.5"/><rect x="6" y="13" width="12" height="9" rx="1.5"/></svg></div><h3>Two screens</h3><p>Game on top, touch controls below. Just like the classics!</p></div>
+    <div class="feat"><div class="ic" style="background:var(--mag)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M6 9v6M3 12h6"/><circle cx="16" cy="10" r="1.4" fill="#fff"/><circle cx="19" cy="13" r="1.4" fill="#fff"/><circle cx="13" cy="13" r="1.4" fill="#fff"/><circle cx="16" cy="16" r="1.4" fill="#fff"/></svg></div><h3>Real controls</h3><p>Two analog sticks, a <span style="white-space:nowrap">D-pad</span>, ABXY, shoulder buttons, plus Start, Select and Home.</p></div>
+    <div class="feat"><div class="ic" style="background:var(--yellow)"><svg viewBox="0 0 24 24" fill="none" stroke="#0d0a22" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg></div><h3>Speakers</h3><p>Hear every jump, zap, coin and boss battle.</p></div>
+    <div class="feat"><div class="ic" style="background:var(--green)"><svg viewBox="0 0 24 24" fill="none" stroke="#0d0a22" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="17" height="10" rx="2"/><path d="M22 11v2"/><path d="M11 9l-3 4h4l-3 4" /></svg></div><h3>Rechargeable</h3><p>Built-in battery. Charge it up and take it with you.</p></div>
+    <div class="feat"><div class="ic" style="background:var(--violet)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1" fill="#fff"/></svg></div><h3>WiFi</h3><p>Grab new games from the store and sync your achievements.</p></div>
+    <div class="feat"><div class="ic" style="background:var(--cyan)"><svg viewBox="0 0 24 24" fill="none" stroke="#0d0a22" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="7" rx="1.5"/><path d="M12 9v6M8 15h8v3a4 4 0 0 1-8 0z"/></svg></div><h3>USB-C</h3><p>One cable to charge and to load your own games.</p></div>
+    <div class="feat"><div class="ic" style="background:var(--mag)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></div><h3>Sleep mode</h3><p>Close the lid to pause. Open it to jump right back in.</p></div>
+    <div class="feat"><div class="ic" style="background:var(--yellow)"><svg viewBox="0 0 24 24" fill="#0d0a22"><rect x="9" y="3" width="6" height="3"/><rect x="6" y="6" width="12" height="3"/><rect x="3" y="9" width="18" height="3"/><rect x="3" y="12" width="3" height="3"/><rect x="9" y="12" width="6" height="3"/><rect x="18" y="12" width="3" height="3"/><rect x="6" y="15" width="3" height="3"/><rect x="15" y="15" width="3" height="3"/></svg></div><h3>Arcade games</h3><p>Quick, fun games written in Lua, and the store keeps growing.</p></div>
+  </div>
+</div><div class="pg">04</div></section>
+
+<!-- 5 MAKE IT YOURS -->
+<section class="page yours"><div class="stars"></div><div class="content">
+  <div class="kicker">Your style · Your rules</div>
+  <h2>Make it <span class="grad">yours.</span></h2>
+  <div class="img colors"><img src="../renders/render-colors.jpg" style="object-position:50% 45%"><span class="tag" style="right:5mm;bottom:5mm">CONCEPT RENDER</span></div>
+  <div class="row">
+    <div class="card"><h3>🖨️ Print your case</h3><p>The case is 3D-printable, so you can print it at home in your favorite colors. Pink? Lime? Galaxy purple? Mix and match!</p></div>
+    <div class="card"><h3>🎨 Themes &amp; wallpapers</h3><p>Give the menus a whole new look.</p>
+      <div class="themes">
+        <div class="theme" style="background:linear-gradient(160deg,#1e1745,#090716);color:#b9b3e8;border:1px solid #3a2f80">Moonlight</div>
+        <div class="theme" style="background:#f3efe4;color:#3a3358">Paper</div>
+        <div class="theme" style="background:linear-gradient(135deg,#3DF5FF,#8B5CFF,#FF3DB8);color:#0d0a22">Arcade</div>
+        <div class="theme" style="background:linear-gradient(135deg,#ffd6ec,#d8ccff,#c9f7ff);color:#3a3358">Pastel</div>
+      </div></div>
+    <div class="img ach" style="border-radius:6mm"><img src="../renders/render-achievements.jpg"><div class="achcap">🏆 Unlock achievements</div></div>
+  </div>
+</div><div class="pg">05</div></section>
+
+<!-- 6 OPEN SOURCE -->
+<section class="page open"><div class="stars"></div><div class="content">
+  <div class="left">
+    <div class="kicker">Built by makers, for makers</div>
+    <h2>Nothing is <span class="grad">secret.</span></h2>
+    <p class="lead" style="margin-top:5mm">LUNACADE is <b style="color:var(--cyan)">fully open source</b>: the hardware AND the software. Peek inside, learn how it works, change anything you like.</p>
+    <div class="code"><span class="c">-- a whole game starts like this!</span>
+<span class="k">function</span> <span class="f">_draw</span>()
+  gfx.<span class="f">cls</span>(<span class="n">1</span>)
+  gfx.<span class="f">circfill</span>(x, y, <span class="n">8</span>, star)
+  gfx.<span class="f">text</span>(<span class="s">"SCORE "</span>..score, <span class="n">4</span>, <span class="n">4</span>, white)
+<span class="k">end</span></div>
+  </div>
+  <div class="img exploded"><img src="../renders/render-exploded.jpg"><span class="tag" style="right:5mm;bottom:5mm">CONCEPT RENDER</span></div>
+  <div class="openlist">
+    <div class="card"><h3>🔧 Open hardware</h3><p>Circuit boards, case files and the parts list are free for anyone to see, build and remix.</p></div>
+    <div class="card"><h3>💻 Open software</h3><p>The system, the simulator, the game tools and the store are all open. Learn from real code!</p></div>
+    <div class="card"><h3>💸 Affordable parts</h3><p>Built from easy-to-find, budget-friendly parts, so more people can build one.</p></div>
+  </div>
+</div><div class="pg">06</div></section>
+
+<!-- 7 CLOSE -->
+<section class="page close"><div class="stars"></div><div class="content">
+  <div class="center">
+    <img class="logo" src="logo-baked.png" alt="LUNACADE">
+    <h2>Follow <span class="grad">the build!</span></h2>
+    <p class="lead muted" style="max-width:200mm;margin:4mm auto 0">LUNACADE is being built right now by <b style="color:#fff">Ben from 2bitornot2bit</b>. Watch it come to life, from the first circuit board to the first game.</p>
+    <div class="links">
+      <div class="link"><div class="ic" style="background:var(--cyan)"><svg viewBox="0 0 24 24" fill="none" stroke="#0d0a22" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c3 3.2 3 15.8 0 19M12 2.5c-3 3.2-3 15.8 0 19"/></svg></div><div><div class="s">READ THE BLOG</div><div class="t">2bitornot2bit.com</div></div></div>
+      <div class="link pink"><div class="ic" style="background:var(--mag)"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4" fill="#fff"/><path d="M10 9l5 3-5 3z" fill="#FF3DB8"/></svg></div><div><div class="s">WATCH ON YOUTUBE</div><div class="t">2BitOrNot2Bit</div></div></div>
+    </div>
+    <div style="margin-top:10mm;font-family:'Orbitron';font-weight:900;font-size:13pt;letter-spacing:5pt"><span class="dots" style="margin-right:4mm"><b style="background:var(--mag)"></b><b style="background:var(--green)"></b><b style="background:var(--cyan)"></b><b style="background:var(--yellow)"></b></span><span class="grad">FOLD · PLAY · MAKE · SHARE</span></div>
+  </div>
+  <div class="disclaimer">LUNACADE is a project in development. All device images are concept renders and illustrations; the final design may change.</div>
+</div></section>
+
+<script>
+
+function mix(a,b,t){const h=x=>[1,3,5].map(i=>parseInt(x.substr(i,2),16));const A=h(a),B=h(b);return 'rgb('+A.map((v,i)=>Math.round(v+(B[i]-v)*t)).join(',')+')';}
+function gcol(t){return t<.55?mix('#3DF5FF','#8B5CFF',t/.55):mix('#8B5CFF','#FF3DB8',(t-.55)/.45);}
+</script>
+</body></html>

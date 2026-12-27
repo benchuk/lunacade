@@ -26,7 +26,7 @@ LCD_40P_NETS = [
 
 
 def build_schematic():
-    sch = SchematicBuilder("LUNACADE Top Display Adapter (Rev 0.1)", rev="0.1", paper="A4")
+    sch = SchematicBuilder("LUNACADE Top Display Adapter (Rev 0.2)", rev="0.2", paper="A4")
     sch.section_box("1. HINGE 24-PIN FFC INPUT", 15, 15, 100, 180)
     sch.section_box("2. TOP 3.5in ST7796S 40-PIN FPC", 108, 15, 210, 180)
     sch.section_box("3. BACKLIGHT PWM & DECOUPLING", 216, 15, 285, 162)
@@ -91,7 +91,7 @@ def build_schematic():
 
 
 def build_pcb():
-    pcb = PCBBuilder("LUNACADE Top Display Adapter Rev 0.1", width=74.0, height=38.0, layers=2, corner_r=3.0)
+    pcb = PCBBuilder("LUNACADE Top Display Adapter Rev 0.2", width=74.0, height=38.0, layers=2, corner_r=3.0)
     pcb.add_board_outline()
 
     for ref, mx, my in [("H1", 4.0, 4.0), ("H2", 70.0, 4.0), ("H3", 4.0, 34.0), ("H4", 70.0, 34.0)]:
@@ -249,7 +249,7 @@ def build_pcb():
 
     pcb.add_copper_zone("GND", "B.Cu", margin=0.4)
 
-    pcb.add_silk_text("LUNACADE Top Adapter Rev 0.1", 37.0, 36.3, size=0.95, layer="F.SilkS", bold=True)
+    pcb.add_silk_text("LUNACADE Top Adapter Rev 0.2", 37.0, 36.3, size=0.95, layer="F.SilkS", bold=True)
     pcb.add_silk_text("MAGNET", 5.8, 19.5, size=0.8, layer="F.SilkS")
     pcb.add_silk_rect(3.5, 21.0, 8.0, 25.5, layer="F.SilkS", width=0.15)
 

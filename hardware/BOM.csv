@@ -22,7 +22,8 @@ Main,Diode,D1,SS34 (3A Schottky Power Path),SMA,1,LCSC,C84635,Basic,0.09,0.05,ht
 Main,Inductor,L1,ASPIAIG-F4020-1R5M-T (1.5uH 4A),4020 SMD,1,LCSC,C2045707,Extended,0.35,0.22,https://www.lcsc.com/product-detail/C2045707.html
 Main,LED,D2,Red 0603 LED (CHRG),0603,1,LCSC,C2286,Basic,0.02,0.01,Charging status
 Main,LED,D3,Green 0603 LED (STDBY/PWR),0603,1,LCSC,C72043,Basic,0.02,0.01,Charge full / Power
-Main,Passives,R*,0603 Resistors (5.1k/10k/4.7k/1.2k/56k/100k/1k/10R),0603,24,LCSC,C23186/C25804/C23162/C22765/C23206/C25803/C21190/C22859,Basic,0.25,0.12,All JLCPCB Basic Library
+Main,Passives,R1-R21,0603 Resistors (5.1k/10k/4.7k/1.2k/56k/100k/1k/10R; R6=10k C25804 Rev 0.2),0603,21,LCSC,C23186/C25804/C23162/C22765/C23206/C25803/C21190/C22859,Basic,0.25,0.12,All JLCPCB Basic Library
+Main,Passives,R22-R31,0603 47R 1% i80 Series Damping Resistors (Rev 0.2),0603,10,LCSC,C23182,Basic,0.02,0.01,JLCPCB Basic (0603WAF470JT5E) on TOP_D0..D7 + TOP_WR + TOP_DC
 Main,Passives,C*,0603 Capacitors (100nF/1uF/10uF/22uF),0603,22,LCSC,C14663/C15849/C19702/C59461,Basic,0.35,0.18,All JLCPCB Basic Library
 Top,Connector,J1,ZX-0.5FPC-2H-QFX24P (24P 0.5mm FFC),FPC-24P,1,LCSC,C19191113,Extended,0.35,0.22,https://www.lcsc.com/product-detail/C19191113.html
 Top,Connector,J2,FPC-05F-40PH20 (40P 0.5mm Top LCD),FPC-40P,1,LCSC,C2856812,Extended,0.45,0.28,https://www.lcsc.com/product-detail/C2856812.html

@@ -1,4 +1,4 @@
-# LUNACADE Hardware Design (Rev 0.1)
+# LUNACADE Hardware Design (Rev 0.2)
 
 Open-source dual-screen clamshell handheld console designed for JLCPCB assembly (with hand-solder-friendly footprints where practical) and off-the-shelf AliExpress parts.
 
@@ -14,7 +14,7 @@ LUNACADE splits its electronics across two PCBs connected through a hollow clams
    - **Audio:** `MAX98357A` I2S 3.2 W Class-D mono amplifier → JST-PH 2-pin 8 Ω speaker.
    - **Storage:** Push-push microSD socket (`TF-01A`) sharing SPI3 with dedicated `SD_CS`.
    - **Lid Sensor:** `DRV5032` Hall-effect switch on RTC-capable `GPIO7` for automatic sleep/wake when folding the clamshell.
-   - **Hinge Interconnect:** 24-pin 0.5 mm FFC connector carrying the 8-bit i80 parallel bus to the top screen with interleaved GND shields.
+   - **Hinge Interconnect:** 24-pin 0.5 mm FFC connector carrying the 8-bit i80 parallel bus to the top screen with interleaved GND shields and **Rev 0.2 47 Ω (`C23182`) series source-termination resistors (`R22–R31`)** on `TOP_D0..D7`, `TOP_WR`, and `TOP_DC` (`TOP_LCD_CS` and `LCD_RST` come from the slow I2C `PCA9555` expander and omit series damping).
 
 2. **`lunacade-top/` — Top Display Adapter Board (Top Lid, 70 × 28 mm, 2-Layer JLCPCB)**
    - **Hinge Interconnect:** 24-pin 0.5 mm FFC connector matching `lunacade-main` pin-for-pin.
@@ -47,6 +47,16 @@ LUNACADE splits its electronics across two PCBs connected through a hollow clams
 
 - `PINOUT.md` — Complete ESP32-S3-N16R8, PCA9555, and 24-pin FFC pinout tables.
 - `BOM.md` & `BOM.csv` — Verified JLCPCB/LCSC SMT/THT BOM + verified AliExpress off-board parts list.
+- `fab/rev02/` — Production-ready JLCPCB fabrication package for Rev 0.2 (Gerbers + Excellon drill ZIPs, JLCPCB BOM CSVs, JLCPCB CPL CSVs for both `lunacade-main` and `lunacade-top`, plus rendered main PCB preview PNG).
+
+## Rev 0.2 Changes & Verification
+1. **Load-Sharing Power Path Fix (`R6` = `R_GPD`):** Changed from `100 kΩ` (`C25803`) to `10 kΩ` (`C25804`, JLCPCB Basic, in stock) so `SS34` Schottky reverse leakage cannot hold `AO3401A`'s gate near 2.5 V when USB-C is unplugged. Eliminates the 2.96 V body-diode dip (`V_SYS_min = 3.639 V`).
+2. **20 MHz i80 Hinge FFC Damping (`R22–R31`):** Added 10× `47 Ω` 0603 ±1% series resistors (`C23182`, `0603WAF470JT5E`, JLCPCB Basic, in stock) directly below/beside `U1` on `TOP_D0..D7`, `TOP_WR`, and `TOP_DC`, reducing overshoot from +1582 mV / -1580 mV to **+93 mV / -93 mV** (strictly inside `ST7796S`'s -0.3 V to +3.6 V limits). `TOP_LCD_CS` and `LCD_RST` are slow `PCA9555` I2C expander outputs and intentionally omit series resistors.
+3. **Mechanical Compatibility:** Board outlines (`144 × 88 mm` and `74 × 38 mm`), all mounting holes, and all connector coordinates are 100% unchanged from Rev 0.1 for full compatibility with the 3D-printed clamshell enclosure and printed detent hinge.
+4. **KiCad 9 Verification:**
+   - `lunacade-main`: **ERC = 0 errors** (24 missing-library footprint warnings), **DRC = 0 errors** (10 warnings), **0 unconnected pads** (84/84 nets routed).
+   - `lunacade-top`: **ERC = 0 errors** (2 warnings), **DRC = 0 errors** (0 warnings), **0 unconnected pads**.
+5. **Firmware Note:** Keep `TOP_BL_PWM` capped at ≤70% duty cycle when USB-C power is connected (`VBAT_SYS ≈ 4.67 V`) so backlight brightness and LED current remain uniform.
 - `lunacade-main/` — KiCad 9/10 project, multi-block schematic, and 4-layer PCB.
 - `lunacade-top/` — KiCad 9/10 project, schematic, and 2-layer PCB.
 - `renders/` — Exported schematic PDFs, PNG previews, and PCB top/bottom renders.

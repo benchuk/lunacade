@@ -68,11 +68,13 @@
 
 ---
 
-## Recommended Hardware Tweaks for Rev 0.2 (Before Ordering Prototype PCBs)
+## Rev 0.2 Implemented Fixes & Re-Verification Summary
 
-1. **Change `R_GPD` (P-MOSFET Gate Pulldown on `VBUS`) from `100 kΩ` → `10 kΩ` (Basic LCSC `C25804`, already on BOM):**
+1. **[IMPLEMENTED IN REV 0.2] Changed `R6` (`R_GPD`, P-MOSFET Gate Pulldown on `VBUS`) from `100 kΩ` (`C25803`) → `10 kΩ` (JLCPCB Basic LCSC `C25804`, in stock):**
+   - Re-verified `ngspice` Rev 0.2 metrics: `V_SYS_min = 3.639 V` on USB unplug (up from 2.963 V), `VBUS_floor = 0.250 V` (down from 2.525 V), `V_SYS_batt = 3.653 V`, `I_BAT` during USB = `0.000 mA`.
    - Prevents `SS34` Schottky reverse leakage from holding `AO3401A`'s gate at ~2.5 V when USB-C is unplugged. Eliminates the 2.96 V body-diode dip completely (`V_SYS_min` improves from 2.96 V to 3.64 V) and speeds up switchover by 10× if `TP4056`'s 10 µF input cap is on `VBUS`.
-2. **Add `33 Ω` or `47 Ω` Series Damping Resistors on `TOP_WR` (and optionally `TOP_D0..D7` via two 4×0603 resistor arrays) near the ESP32-S3:**
+2. **[IMPLEMENTED IN REV 0.2] Added 10× `47 Ω` 0603 ±1% Series Damping Resistors (`R22–R31`, JLCPCB Basic LCSC `C23182`, `0603WAF470JT5E`, in stock) on `TOP_D0..D7`, `TOP_WR`, and `TOP_DC`:**
+   - Re-verified `ngspice` Rev 0.2 metrics at 20 MHz over 120 mm FFC: `V_peak = 3.393 V` (+93 mV overshoot vs +1582 mV undamped), `V_trough = -0.093 V` (-93 mV undershoot vs -1580 mV undamped), `t_r = 1.76 ns` (strictly inside `ST7796S` -0.3 V to +3.6 V limits). `TOP_LCD_CS` and `LCD_RST` come from `PCA9555` (slow I2C switching) and omit series damping.
    - Source-matching the 120 mm hinge FFC (`Z_0 ≈ 75.6 Ω`) eliminates the +1.58 V / -1.58 V ringing on `TOP_WR`, keeps signals strictly inside `ST7796S`'s -0.3 V to +3.6 V absolute maximum ratings, and dramatically lowers radiated EMI through the folding hinge.
-3. **Firmware Backlight Cap on USB Power:**
+3. **[FIRMWARE RECOMMENDATION — KEEP] Firmware Backlight Cap on USB Power:**
    - Limit `TOP_BL_PWM` to ≤70% duty when USB-C is connected (`VBAT_SYS ≈ 4.67 V`) so average LED current stays under 100 mA and screen brightness doesn't jump when plugging in the charger.

@@ -1,0 +1,36 @@
+Item #,Designator,Qty,Manufacturer,MPN,LCSC Part #,Description,Package,Mount Type,Assembly Notes
+1,U1,1,Espressif Systems,ESP32-S3-WROOM-1-N16R8,C2913202,"Wi-Fi/BLE MCU Module, 16MB Quad Flash, 8MB Octal PSRAM",Module-41P (18x25.5mm),SMD,Added for PCBWay full PCBA (was DNP in JLCPCB rev03); Pin 1 top-left; antenna toward top edge
+2,U2,1,Texas Instruments,PCA9555PWR,C2864778,16-Bit I2C I/O Expander,TSSOP-24 (P0.65mm),SMD,BLOCKER: Rev 0.3 PCB footprint is 0.95mm pitch (needs 0.65mm TSSOP-24 fix before fab)
+3,U3,1,Texas Instruments,TSC2007IPWR,C38398,4-Wire Resistive Touch Screen Controller (I2C),TSSOP-16 (P0.65mm),SMD,BLOCKER: Rev 0.3 PCB footprint is 0.95mm pitch AND schematic pins 7-16 wrong (fix before fab)
+4,U4,1,Analog Devices / Maxim,MAX98357AETE+T,C910544,I2S 3.2W Class-D Mono Audio Amplifier,"TQFN-16 (3x3mm, P0.5mm)",SMD,BLOCKER: Rev 0.3 PCB has 12-pin SOIC instead of 16-pin 3x3mm QFN + wrong pins (fix before fab)
+5,U5,1,NanJing Top Power ASIC,TP4056-42-ESOP8,C16581,1A Standalone Linear Li-Ion Battery Charger,ESOP-8 (1EP),SMD,BLOCKER: Rev 0.3 PCB missing bottom exposed thermal pad (EP) for 2W dissipation (fix before fab)
+6,U6,1,Texas Instruments,TPS63020DSJR,C15483,"High-Efficiency Buck-Boost Converter, 4A Switches","VSON-14 (DSJ, 3x4mm, 1EP)",SMD,BLOCKER: Rev 0.3 PCB has 10-pin SOIC instead of 14-pin VSON-14 + wrong pinout (fix before fab)
+7,U7,1,STMicroelectronics,USBLC6-2SC6,C7519,USB 2.0 Pass-Through ESD Protection Array,SOT-23-6,SMD,FIXED from rev03 BOM (C20615829 SRV05-4A is NOT pass-through and would open-circuit USB D+/D-)
+8,U8,1,Texas Instruments,DRV5032AJDBZR,C266120,Ultra-Low-Power Digital-Switch Hall Effect Sensor,SOT-23-3 (DBZ),SMD,BLOCKER: Rev 0.3 schematic/PCB swaps Pin 2 (OUT) and Pin 3 (GND) (fix before fab)
+9,J1,1,Korean Hroparts Elec,TYPE-C-31-M-12,C165948,USB Type-C 16-Pin Receptacle,SMD-16P + 4 THT Shield,SMD/THT,BLOCKER: Rev 0.3 PCB has 8-pad 1.0mm placeholder with no shield tabs (fix before fab)
+10,J2,1,Korean Hroparts Elec,TF-01A,C91145,MicroSD Push-Push Card Socket,SMD,SMD,BLOCKER: Rev 0.3 PCB has 9-pad 1.1mm placeholder with no shield pads (fix before fab)
+11,J3,1,XUNPU,FPC-05F-40PH20,C2856812,"40-Pin 0.5mm Pitch FPC/FFC Connector, Bottom Contact, R/A",FPC-40P (P0.5mm),SMD,BLOCKER: Rev 0.3 PCB missing side mechanical anchor tabs; confirm Pin 1 & clamshell FFC fold
+12,"J4,J5",2,XUNPU,WAFER-PH2.0-2PWB,C3029440,JST-PH 2.0mm 2-Pin Right-Angle Header (Battery & Speaker),PH-2P SMD R/A,SMD,"BLOCKER: C3029440 is SMD R/A, but Rev 0.3 PCB has 2-pin 2.0mm THT holes (mismatch!)"
+13,J6,1,Generic / XUNPU,PH-2.0mm-1x18P-THT,C2845158,1x18-Pin 2.0mm Pitch Vertical Pin Header (Bottom LCD),PinHeader_1x18_P2.0mm,THT,Added for PCBWay full PCBA; BLOCKER: matches neither 14P 2.54mm module nor 18P 0.8mm bare FPC
+14,"J7,J8",2,XUNPU / Ckmtw,PZ254V-11-04P,C492401,1x4-Pin 2.54mm Pitch Vertical Pin Header (L/R Analog Sticks),PinHeader_1x04_P2.54mm,THT,Added for PCBWay full PCBA; WARNING: PSP-2000 sticks use rubber pads (need adapter/wires)
+15,L1,1,Abracon / Sunlord,ASPIAIG-F4020-1R5M-T,C2045707,1.5uH 4A Shielded Power Inductor,SMD 4020 (4x4mm),SMD,Non-polarized
+16,Q1,1,Alpha & Omega,AO3401A,C15127,P-Channel MOSFET -30V -4A (Power-Path Load Sharing),SOT-23-3,SMD,"Verify Pin 1=G, Pin 2=S, Pin 3=D against JEDEC 0 deg orientation"
+17,"Q2,Q3",2,Alpha & Omega,AO3400A,C20917,N-Channel MOSFET 30V 5.7A (LCD Backlight PWM),SOT-23-3,SMD,"Verify Pin 1=G, Pin 2=S, Pin 3=D against JEDEC 0 deg orientation"
+18,D1,1,MDD / General,SS34,C8678,40V 3A Schottky Barrier Diode (Power-Path),SMA (DO-214AC),SMD,"POLARITY: CPL rotated 180 deg so Cathode=Pad 2 (VBAT_RAW_SYS), Anode=Pad 1 (VBUS)"
+19,D2,1,Hubei KENTO Elec,KT-0603R,C2286,Red Status LED (TP4056 CHRG),0603,SMD,"POLARITY: CPL rotated 180 deg so Cathode=Pad 2 (LED_CHRG), Anode=Pad 1 (LED_CHRG_A)"
+20,D3,1,Hubei KENTO Elec,KT-0603G,C72043,Green Status LED (TP4056 STDBY),0603,SMD,FIXED from rev03 BOM (C2290 was White); CPL rotated 180 deg so Cathode=Pad 2 (LED_STDBY)
+21,SW1,1,SHOU HAN,MSK12C02,C431540,SPDT Slide Switch (Power),SMD 8x2.8mm,SMD,BLOCKER: Rated 50mA only (in series with 2A main rail!) AND PCB footprint wrong (no shield/wrong pitch)
+22,"SW2,SW3,SW4,SW5,SW6,SW7,SW8,SW9,SW10,SW11,SW12,SW13,SW14,SW15,SW16",15,SHOU HAN,TS-1187A-B-A-B,C318884,"5.1x5.1mm SMD Tactile Switch (D-Pad, ABXY, L/R, Sys)",SMD 5.1x5.1mm (4-pad),SMD,BLOCKER: Rev 0.3 PCB has 2 pads instead of 4 pads (fix before fab)
+23,C8,1,Samsung Electro-Mechanics,CL10A105KB8NNNC,C15849,1uF 10V X5R Ceramic Capacitor (ESP32 EN RC),0603,SMD,Non-polarized
+24,"C1,C7,C10,C11,C12",5,YAGEO / Samsung,CC0603KRX7R9BB104,C14663,100nF 50V X7R Ceramic Capacitor,0603,SMD,Non-polarized
+25,"C2,C3,C9,C13,C14",5,Samsung Electro-Mechanics,CL10A106KP8NNNC,C19702,10uF 10V X5R Ceramic Capacitor,0603,SMD,Non-polarized
+26,"C4,C5,C6",3,Samsung Electro-Mechanics,CL10A226MP8NUNE,C59461,22uF 10V X5R Ceramic Capacitor,0603,SMD,Non-polarized
+27,"R1,R2",2,UNI-ROYAL,0603WAF5101T5E,C23186,5.1k Ohm 1% 0.1W Resistor (USB-C CC1/CC2),0603,SMD,Non-polarized
+28,R3,1,UNI-ROYAL,0603WAF1201T5E,C22765,1.2k Ohm 1% 0.1W Resistor (TP4056 PROG 1A),0603,SMD,Non-polarized
+29,"R4,R5",2,UNI-ROYAL,0603WAF1001T5E,C21190,1k Ohm 1% 0.1W Resistor (Charge LEDs),0603,SMD,Non-polarized
+30,"R6,R8,R11,R12,R15,R16,R17,R18,R19,R20",10,UNI-ROYAL,0603WAF1002T5E,C25804,10k Ohm 1% 0.1W Resistor (Pull-ups/downs & FB),0603,SMD,Non-polarized
+31,R7,1,UNI-ROYAL,0603WAF5602T5E,C23206,56k Ohm 1% 0.1W Resistor (TPS63020 FB -> 3.30V),0603,SMD,Non-polarized
+32,"R9,R10",2,UNI-ROYAL,0603WAF1003T5E,C25803,100k Ohm 1% 0.1W Resistor (VBAT ADC Divider),0603,SMD,Non-polarized
+33,"R13,R14",2,UNI-ROYAL,0603WAF4701T5E,C23162,4.7k Ohm 1% 0.1W Resistor (I2C Pull-ups),0603,SMD,Non-polarized
+34,"R21,R32",2,UNI-ROYAL,0603WAF100JT5E,C22859,10 Ohm 1% 0.1W Resistor (LCD Backlight Current Limit),0603,SMD,BLOCKER: 0.33W dissipation on USB 4.67V (3.3x over 0.1W 0603 rating! Upgrade to 1206 0.5W)
+35,"R22,R23,R24,R25,R26,R27,R28,R29,R30,R31",10,UNI-ROYAL,0603WAF470JT5E,C23182,47 Ohm 1% 0.1W Resistor (i80 Series Damping),0603,SMD,Non-polarized
